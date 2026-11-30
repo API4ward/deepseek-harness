@@ -6165,6 +6165,14 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
 /** Every harness event, sorted by name. */
 export const EVENT_API: readonly EventApiEntry[] = [
   {
+    name: 'agent-group/change',
+    mode: 'emit',
+    signature: '\'agent-group/change\'(): void',
+    summary: 'Group state was loaded or a change was committed to storage, so `isMember` may answer differently.',
+    description: 'Group state was loaded or a change was committed to storage, so `isMember` may answer differently. Emitted synchronously at the commit point; listeners must not throw.',
+    parameters: [],
+  },
+  {
     name: 'agent-loop/config-start-failed',
     mode: 'emit',
     signature: '\'agent-loop/config-start-failed\'(payload: { sessionId: SessionId; error: unknown }): void',

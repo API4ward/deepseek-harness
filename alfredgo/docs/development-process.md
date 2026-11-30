@@ -19,12 +19,12 @@
 | 远端 | 仓库 | 用途 |
 |:--|:--|:--|
 | `origin` | `API4ward/deepseek-harness` | AlfredGo 仓库，所有开发、评审和发布都在这里 |
-| `upstream` | `deepseek-harness/deepseek-harness`（上游 DHS） | 只读，只用来 `fetch` 和合并，从不推送 |
+| `upstream` | `deepseek-ai/deepseek-harness`（上游 DHS，即 fork 的父仓库） | 只读，只用来 `fetch` 和合并，从不推送 |
 
 首次配置（只需一次）：
 
 ```sh
-UPSTREAM_REPO=deepseek-harness/deepseek-harness
+UPSTREAM_REPO=deepseek-ai/deepseek-harness
 git remote add upstream "https://github.com/${UPSTREAM_REPO}.git"
 git remote set-url --push upstream DISABLED   # 防止误推上游
 git config rerere.enabled true                # 记住冲突解法，下次同步自动复用

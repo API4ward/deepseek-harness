@@ -229,7 +229,7 @@ export interface Config {
 ## `@deepseek-ai/dsh-alfredgo-agent-group`
 
 - `inject`: `agents` · `sessions` · `storageDomain` · `sessionPersistence`
-- `source`: [`packages/alfredgo/alfredgo-agent-group/src/index.ts:70`](../packages/alfredgo/alfredgo-agent-group/src/index.ts)
+- `source`: [`packages/alfredgo/alfredgo-agent-group/src/index.ts:80`](../packages/alfredgo/alfredgo-agent-group/src/index.ts)
 
 ```ts config-catalog
 /** Plugin configuration. */
@@ -6253,7 +6253,7 @@ These load from a `cordis.yml` entry with no `config:` block; they declare no co
 | `@deepseek-ai/dsh-agent` | `sessionProjections` | [`packages/core/agent/src/index.ts`](../packages/core/agent/src/index.ts) |
 | `@deepseek-ai/dsh-alfredgo-client-agent-group` | — | [`packages/alfredgo/alfredgo-client-agent-group/src/index.ts`](../packages/alfredgo/alfredgo-client-agent-group/src/index.ts) |
 | `@deepseek-ai/dsh-alfredgo-client-secret-approver` | — | [`packages/alfredgo/alfredgo-client-secret-approver/src/index.ts`](../packages/alfredgo/alfredgo-client-secret-approver/src/index.ts) |
-| `@deepseek-ai/dsh-alfredgo-tool-agent-group` | `agentGroups` · `tools` · `systemPrompt` | [`packages/alfredgo/alfredgo-tool-agent-group/src/index.ts`](../packages/alfredgo/alfredgo-tool-agent-group/src/index.ts) |
+| `@deepseek-ai/dsh-alfredgo-tool-agent-group` | `agentGroups` · `tools` · `systemPrompt` · `agents` | [`packages/alfredgo/alfredgo-tool-agent-group/src/index.ts`](../packages/alfredgo/alfredgo-tool-agent-group/src/index.ts) |
 | `@deepseek-ai/dsh-api-remote-access` | — | [`packages/api/remote-access/src/index.ts`](../packages/api/remote-access/src/index.ts) |
 | `@deepseek-ai/dsh-api-remotes` | `typertGateway` | [`packages/api/remotes/src/index.ts`](../packages/api/remotes/src/index.ts) |
 | `@deepseek-ai/dsh-authorization` | `credentials` | [`packages/credentials/authorization/src/index.ts`](../packages/credentials/authorization/src/index.ts) |

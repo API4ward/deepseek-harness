@@ -412,4 +412,26 @@ async updateTask(caller: Agent, request: UpdateTeamTaskRequest, signal?: AbortSi
 Types: [Agent](core.zh.md)
 
 Source: [`packages/team/agent-team/src/index.ts`](../../packages/team/agent-team/src/index.ts)
+
+<a id="agent-group-events"></a>
+
+### `agent-group/*` events
+
+<a id="agent-groupchange--emit"></a>
+
+#### `agent-group/change` — emit
+
+Group state was loaded or a change was committed to storage, so `isMember` may answer differently. Emitted synchronously at the commit point; listeners must not throw.
+
+```ts cordis-catalog
+/**
+ * Group state was loaded or a change was committed to storage, so
+ * `isMember` may answer differently. Emitted synchronously at the commit
+ * point; listeners must not throw.
+ * @mode emit
+ */
+'agent-group/change'(): void
+```
+
+Source: [`packages/alfredgo/alfredgo-agent-group/src/index.ts`](../../packages/alfredgo/alfredgo-agent-group/src/index.ts)
 <!-- END GENERATED cordis-surface -->
