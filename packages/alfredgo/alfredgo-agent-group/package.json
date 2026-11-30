@@ -1,7 +1,7 @@
 {
   "name": "@deepseek-ai/dsh-alfredgo-agent-group",
   "description": "AlfredGo agent groups: long-lived agents joined by acyclic reporting lines, with assignment and report delivery",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.3-alpha.3",
   "publishConfig": {
     "access": "public"
   },

@@ -1,7 +1,7 @@
 {
   "name": "@deepseek-ai/dsh-alfredgo-tool-agent-group",
   "description": "AlfredGo agent group tools: members read their reporting lines, assign work to subordinates, and report to superiors",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.3-alpha.3",
   "publishConfig": {
     "access": "public"
   },

@@ -76,7 +76,7 @@ AlfredGo 自有的流程文档、脚本和台账放在仓库根目录的 `alfred
 ### 步骤
 
 1. 在 `master` 最新状态下运行 `alfredgo/scripts/sync-upstream.sh [上游 ref]`。脚本会创建 `sync/upstream-<日期>` 分支、启用 rerere 并合并上游；它不会推送。
-2. 解决冲突（见下文）。
+2. 解决冲突（见下文），并把 `packages/alfredgo/*/package.json` 的 `version` 改成上游当前的发布版本（与 `apps/cli/package.json` 相同）；上游的发布检查要求同一发布族的包版本一致，`pnpm exec tsx scripts/release/verify.ts --family dsh` 可以本地验证。
 3. 验证：`pnpm install`、`pnpm run typecheck`、`pnpm run build`，以及 AlfredGo 自己的验收检查（AlfredGo profile 能启动、AlfredGo 插件的测试和快照通过）。上游的完整测试矩阵由 CI 负责，本地按根目录 `AGENTS.md` 的“Run relevant checks locally”选择最小相关检查。
 4. 推送并开 PR 到 `master`，PR 描述写明：同步的上游范围（起止 ref）、冲突文件与处理方式、上游的破坏性变更（查看上游 `docs/upgrade-guide/`）对 AlfredGo 的影响、`PATCHES.md` 的变化。
 5. CI 通过、负责人评审后，用 **merge commit** 合并。

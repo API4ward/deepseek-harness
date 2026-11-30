@@ -1,7 +1,7 @@
 {
   "name": "@deepseek-ai/dsh-alfredgo-client-agent-group",
   "description": "AlfredGo agent group page in the DHS client: groups, members, and the graph of reporting lines between them",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.3-alpha.3",
   "publishConfig": {
     "access": "public"
   },
