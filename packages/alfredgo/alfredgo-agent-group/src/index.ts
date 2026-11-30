@@ -64,6 +64,16 @@ declare module '@deepseek-ai/cordis' {
     /** Agent groups, their reporting lines, and assignment delivery. */
     agentGroups: AgentGroupService
   }
+
+  interface Events {
+    /**
+     * Group state was loaded or a change was committed to storage, so
+     * `isMember` may answer differently. Emitted synchronously at the commit
+     * point; listeners must not throw.
+     * @mode emit
+     */
+    'agent-group/change'(): void
+  }
 }
 
 /** Plugin configuration. */
@@ -143,6 +153,7 @@ export class AgentGroupService extends TypertRemoteService {
 
   async [Service.init](): Promise<void> {
     this.loaded = await this.ready
+    this.ctx.emit('agent-group/change')
   }
 
   // --- reads ---------------------------------------------------------------
@@ -713,8 +724,9 @@ export class AgentGroupService extends TypertRemoteService {
   /** The opened domain, for synchronous reads; `undefined` until storage has loaded. */
   private loaded: Domain<typeof agentGroupDomain> | undefined
 
-  /** Wake every `watch` stream after a durable change. */
+  /** Announce a durable change and wake every `watch` stream. */
   private changed(): void {
+    this.ctx.emit('agent-group/change')
     for (const wake of this.watchers) wake()
   }
 

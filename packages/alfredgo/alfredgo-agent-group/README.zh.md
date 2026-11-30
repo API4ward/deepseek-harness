@@ -75,7 +75,7 @@ kind: "package-reference"
 
 [`src/index.ts`](src/index.ts) 是一个 `TypertRemoteService`。每次修改和投递都在同一条先进先出的队列上执行，所以两个上级同时给同一个下级分派时，任务按顺序保存和投递。组群和任务保存在存储域 `agent_group`（[`src/storage.ts`](src/storage.ts)）；组群每次修改都会让 `revision` 加一。[`src/graph.ts`](src/graph.ts) 是循环查找。`./client` 导出只有类型，因为浏览器包不能导入 Host 代码；组群页面自己做一次检查用于即时提示，最终由这个服务判定。
 
-投递沿用 Schedule 服务的做法：服务通过 `sessionController` 找到成员的 Agent（新建成员在第一次使用时创建会话），追加一条 `source` 为 `{ kind: 'agent-group', form: 'relay', … }` 的用户消息，并等待会话日志落盘。已有会话加入或离开时会收到一条 `notice` 消息，让模型知道组群工具出现或消失。`watch` 在每次修改后给出完整快照，所以客户端不需要转发的 Host 事件。
+投递沿用 Schedule 服务的做法：服务通过 `sessionController` 找到成员的 Agent（新建成员在第一次使用时创建会话），追加一条 `source` 为 `{ kind: 'agent-group', form: 'relay', … }` 的用户消息，并等待会话日志落盘。已有会话加入或离开时会收到一条 `notice` 消息，让模型知道组群工具出现或消失。`watch` 在每次修改后给出完整快照，所以客户端不需要转发的 Host 事件。在 Host 端，服务在状态加载完成时和每次修改提交后同步发出 `agent-group/change`，读取 `isMember` 的 Host 插件可以立即刷新。
 
 </details>
 

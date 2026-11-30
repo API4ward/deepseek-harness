@@ -1,7 +1,7 @@
 /** Main-panel page of agent groups: the group list and the selected group's members, reporting lines, and activity. */
 import { useState, type ReactNode } from 'react'
-import { Button, Input, Modal, SegmentedTabs } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
+import { Button, Input, Modal, SegmentedTabs } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
 import type { AgentGroupId } from '@deepseek-ai/dsh-alfredgo-agent-group/client'
 import { ActivityTab } from './ActivityTab.tsx'

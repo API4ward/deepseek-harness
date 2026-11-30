@@ -9,13 +9,14 @@ import type { Agent } from '@deepseek-ai/dsh-agent'
 import type { AgentGroupAssignmentId } from '@deepseek-ai/dsh-alfredgo-agent-group'
 import { brandString } from '@deepseek-ai/dsh-brand'
 import { defineTool, ToolContextUnavailableError } from '@deepseek-ai/dsh-tools'
+import { AgentToolRegistry } from '@deepseek-ai/dsh-tools/pipeline'
 import type { InferValue, ValueSchemaSpec } from '@deepseek-ai/dsh-tools'
 import { GROUP_POLICY } from './policy.ts'
 
 /** Cordis plugin name. */
 export const name = 'alfredgo-tool-agent-group'
 /** Services required by the group tool plugin. */
-export const inject = ['agentGroups', 'tools', 'systemPrompt']
+export const inject = ['agentGroups', 'tools', 'systemPrompt', 'agents']
 
 /** The group tool plugin takes no configuration. */
 export type Config = Record<never, never>
@@ -79,15 +80,17 @@ function jsonOutput<const S extends ValueSchemaSpec>(schema: S): {
   return { schema, render: (_args: unknown, value: InferValue<S>) => [{ type: 'text', text: JSON.stringify(value) }] }
 }
 
-/** Recover the caller that the membership condition guarantees. */
+/** Tool names added to every member Agent. */
+const GROUP_TOOL_NAMES = ['group_members', 'group_assign', 'group_report'] as const
+
+/** Require the calling Agent; a call outside any Agent reaches the unscoped registry view and fails here. */
 function callingAgent(agent: Agent | undefined, toolName: string): Agent {
-  /* v8 ignore next 2 -- the membership condition rejects callers without an Agent before execution. */
   if (agent === undefined) throw new ToolContextUnavailableError(`${toolName} requires a calling Agent`)
   return agent
 }
 
 /**
- * Register the group tools and guidance for Sessions that are group members.
+ * Register the group tools and guidance, and add the tools to each Agent whose Session is a group member.
  * @param ctx - context carrying the group, tool, and system prompt services.
  */
 export function apply(ctx: Context): void {
@@ -99,7 +102,13 @@ export function apply(ctx: Context): void {
     text: ({ agent }) => member(agent) ? GROUP_POLICY : '',
   })
 
-  ctx.tools.register(defineTool({
+  const tools = new AgentToolRegistry()
+  const sync = (agent: Agent): void => { tools.set(agent, member(agent) ? GROUP_TOOL_NAMES : []) }
+  const syncAll = (): void => { for (const agent of ctx.agents.list()) sync(agent) }
+  ctx.on('agent/created', ({ agent }) => { sync(agent) })
+  ctx.on('agent/disposed', syncAll)
+
+  ctx.effect(() => tools.register(defineTool({
     name: 'group_members',
     description: 'Read your position in your agent group: the group, your role, your direct superiors and subordinates, and open assignments you received or gave.',
     parameters: {},
@@ -115,9 +124,9 @@ export function apply(ctx: Context): void {
         given: view.given.map(assignment => ({ ...assignment })),
       }
     },
-  }), { when: ({ agent }) => member(agent) })
+  })), 'alfredgo-tool-agent-group.group_members')
 
-  ctx.tools.register(defineTool({
+  ctx.effect(() => tools.register(defineTool({
     name: 'group_assign',
     description: 'Assign a task to one of your direct subordinates in your agent group. Returns once the task reached that member; its report arrives later as a message.',
     parameters: {
@@ -133,9 +142,9 @@ export function apply(ctx: Context): void {
       const assignment = await ctx.agentGroups.assign(callingAgent(exec.agent, 'group_assign').id, args.to, args.task)
       return { assignment_id: assignment.id, delivered: true }
     },
-  }), { when: ({ agent }) => member(agent) })
+  })), 'alfredgo-tool-agent-group.group_assign')
 
-  ctx.tools.register(defineTool({
+  ctx.effect(() => tools.register(defineTool({
     name: 'group_report',
     description: 'Report the outcome of an assignment to the superior who gave it. Call it once per assignment, when the task is done or cannot be done.',
     parameters: {
@@ -154,5 +163,10 @@ export function apply(ctx: Context): void {
       )
       return { assignment_id: assignment.id, delivered: true }
     },
-  }), { when: ({ agent }) => member(agent) })
+  })), 'alfredgo-tool-agent-group.group_report')
+  // Including after registration lets a name conflict fail this plugin at load.
+  ctx.tools.include(tools)
+
+  ctx.on('agent-group/change', syncAll)
+  syncAll()
 }

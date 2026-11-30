@@ -16,6 +16,7 @@ import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-j
 import Storage from '@deepseek-ai/dsh-storage'
 import { DomainFacility } from '@deepseek-ai/dsh-storage-domain'
 import { renderPrompt } from '@deepseek-ai/dsh-system-prompt'
+import { ToolStep } from '@deepseek-ai/dsh-tools/pipeline'
 import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
 import { afterEach, expect, it, vi } from 'vitest'
 import { MockAdapter, textResponse, toolCallResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
@@ -23,7 +24,6 @@ import { MemoryMediaPool, MemoryStorageBackend } from '../../../storage/storage-
 import * as toolAgentGroup from '../src/index.ts'
 import { GROUP_POLICY } from '../src/policy.ts'
 
-const SIGNAL = new AbortController().signal
 const GROUP_TOOLS = ['group_assign', 'group_members', 'group_report']
 const sid = (id: string): SessionId => brandString<SessionId>(id)
 
@@ -85,12 +85,7 @@ async function setup(scripts: { lead: Script; dev?: Script }) {
 async function assembly(ctx: Context, agent: Agent) {
   const scope = scopeOf(agent.ctx)
   if (scope === undefined) throw new Error('expected Agent scope')
-  const toolSet = await ctx.tools.resolve({ agent, modelSelection: { provider: 'mock', model: 'mock' }, signal: SIGNAL })
-  try {
-    return await ctx.systemPrompt.assemble({ scope, agent, toolSet })
-  } finally {
-    toolSet.dispose()
-  }
+  return await ctx.systemPrompt.assemble({ scope, agent, toolStep: ToolStep.capture(ctx.tools, agent) })
 }
 
 const groupTools = (tools: readonly { name: string }[]): string[] =>

@@ -1,5 +1,5 @@
 /** Locale-owned copy of the agent group page. */
-import type {} from '@deepseek-ai/dsh-client-ui-slots'
+import type {} from '@deepseek-ai/dsh-client-ui-slots/client'
 
 /** Dictionary namespace of the agent group page and the Session-row mark. */
 export const NS = 'alfredgo-agent-group'
@@ -639,7 +639,7 @@ export const pt: Record<AgentGroupKey, string> = {
   'error.unknown': 'A ação falhou: {detail}',
 }
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Agent group page copy. */
     'alfredgo-agent-group': AgentGroupKey

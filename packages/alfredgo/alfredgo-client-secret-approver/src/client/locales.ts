@@ -1,5 +1,5 @@
 /** Locale-owned copy of the AlfredGo credential approver. */
-import type {} from '@deepseek-ai/dsh-client-ui-slots'
+import type {} from '@deepseek-ai/dsh-client-ui-slots/client'
 
 /** Dictionary namespace of the approver settings page and approval cards. */
 export const NS = 'alfredgo-secret-approver'
@@ -134,7 +134,7 @@ export const zh = {
 /** Keys every dictionary provides. */
 export type ApproverKey = keyof typeof zh
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Credential approver settings page and approval cards. */
     'alfredgo-secret-approver': ApproverKey
