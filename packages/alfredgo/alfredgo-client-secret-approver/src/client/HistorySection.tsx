@@ -1,8 +1,8 @@
 /** Settings page that lists every answered request in this browser, with search, filters, export, and clearing. */
 import { useMemo, useState, type ReactNode } from 'react'
-import { Button, Input } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Button, Input } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { TextSearchIndex, type SearchKeys } from '@deepseek-ai/dsh-util-text-search'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
 import type { DecisionWay, HistoryRecord } from './store.ts'
 import type { ApproverInjected } from './ui-actions.ts'

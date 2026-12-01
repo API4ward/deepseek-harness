@@ -1,7 +1,7 @@
 /** Layered graph of a group's reporting lines: drag from a member's handle to add a line, select a line to remove it. */
 import { useId, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
 import clsx from 'clsx'
-import type { TranslateNS } from '@deepseek-ai/dsh-client-ui-slots'
+import type { TranslateNS } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { AgentGroupEdge, AgentGroupMember, AgentGroupMemberId } from '@deepseek-ai/dsh-alfredgo-agent-group/client'
 import { edgePath, layoutGraph, NODE_HEIGHT, NODE_WIDTH } from './layout.ts'
 import type { NS } from './locales.ts'

@@ -1,6 +1,6 @@
 /** Editor of one group's reporting lines: the graph, a checkbox editor for the selected member, and save or revert. */
 import { useState, type ReactNode } from 'react'
-import { Button, Checkbox } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Button, Checkbox } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { AgentGroup, AgentGroupEdge, AgentGroupMemberId } from '@deepseek-ai/dsh-alfredgo-agent-group/client'
 import { addEdge, hasEdge, keepKnownEdges, removeEdge, sameEdges } from './edges.ts'
 import type { GroupPageProps } from './GroupPage.tsx'

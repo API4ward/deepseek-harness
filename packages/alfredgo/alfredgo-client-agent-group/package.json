@@ -1,7 +1,7 @@
 {
   "name": "@deepseek-ai/dsh-alfredgo-client-agent-group",
   "description": "AlfredGo agent group page in the DHS client: groups, members, and the graph of reporting lines between them",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.3-alpha.3",
   "publishConfig": {
     "access": "public"
   },
@@ -59,8 +59,8 @@
     "@deepseek-ai/dsh-typert-protocol": "workspace:*",
     "@testing-library/react": "^16.3.3",
     "clsx": "^2.1.1",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "dsh": {
     "client": {

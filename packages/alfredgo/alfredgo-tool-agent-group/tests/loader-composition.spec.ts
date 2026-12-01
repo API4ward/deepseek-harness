@@ -25,9 +25,10 @@ import Storage from '@deepseek-ai/dsh-storage'
 import * as StorageDomain from '@deepseek-ai/dsh-storage-domain'
 import * as StorageJson from '@deepseek-ai/dsh-storage-json'
 import SystemPrompt, { renderPrompt } from '@deepseek-ai/dsh-system-prompt'
-import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native'
+import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
 import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
 import ToolRuntime from '@deepseek-ai/dsh-tools'
+import { ToolStep } from '@deepseek-ai/dsh-tools/pipeline'
 import { afterEach, expect, it } from 'vitest'
 import * as ToolAgentGroup from '../src/index.ts'
 import { GROUP_POLICY } from '../src/policy.ts'
@@ -67,7 +68,7 @@ async function boot(root: string, configLines: readonly string[] = []): Promise<
     "- name: '@deepseek-ai/dsh-agent'",
     "- name: '@deepseek-ai/dsh-system-prompt'",
     "- name: '@deepseek-ai/dsh-tools'",
-    "- name: '@deepseek-ai/dsh-tool-executor-native'",
+    "- name: '@deepseek-ai/dsh-tool-registry-native'",
     "- name: '@deepseek-ai/dsh-storage'",
     "- name: '@deepseek-ai/dsh-storage-json'",
     '  config:',
@@ -93,7 +94,7 @@ async function boot(root: string, configLines: readonly string[] = []): Promise<
     ['@deepseek-ai/dsh-agent', AgentRegistry],
     ['@deepseek-ai/dsh-system-prompt', SystemPrompt],
     ['@deepseek-ai/dsh-tools', ToolRuntime],
-    ['@deepseek-ai/dsh-tool-executor-native', NativeToolExecutor],
+    ['@deepseek-ai/dsh-tool-registry-native', NativeToolRegistry],
     ['@deepseek-ai/dsh-storage', Storage],
     ['@deepseek-ai/dsh-storage-json', StorageJson],
     ['@deepseek-ai/dsh-storage-domain', StorageDomain],
@@ -138,27 +139,18 @@ async function agent(ctx: Context, id: string): Promise<{ agent: Agent; injected
 async function request(ctx: Context, owner: Agent): Promise<{ tools: string[]; prompt: string }> {
   const scope = scopeOf(owner.ctx)
   if (scope === undefined) throw new Error('expected Agent scope')
-  const toolSet = await ctx.tools.resolve({ agent: owner, modelSelection: { provider: 'mock', model: 'mock' }, signal: SIGNAL })
-  try {
-    const assembled = await ctx.systemPrompt.assemble({ scope, agent: owner, toolSet })
-    const tools = assembled.tools.map(tool => tool.name).filter(name => GROUP_TOOLS.includes(name)).sort()
-    return { tools, prompt: renderPrompt(assembled) }
-  } finally {
-    toolSet.dispose()
-  }
+  const assembled = await ctx.systemPrompt.assemble({ scope, agent: owner, toolStep: ToolStep.capture(ctx.tools, owner) })
+  const tools = assembled.tools.map(tool => tool.name).filter(name => GROUP_TOOLS.includes(name)).sort()
+  return { tools, prompt: renderPrompt(assembled) }
 }
 
 /** Run `group_members` as `owner` under the admission of one request and return its text result. */
 async function groupMembers(ctx: Context, owner: Agent): Promise<{ isError: boolean; text: string }> {
-  const toolSet = await ctx.tools.resolve({ agent: owner, modelSelection: { provider: 'mock', model: 'mock' }, signal: SIGNAL })
-  try {
-    const result = await executeToolFixture(ctx, {
-      signal: SIGNAL, callId: brandString<ToolCallId>(`members-${owner.id}`), name: 'group_members', arguments: {}, agent: owner, toolSet,
-    })
-    return { isError: result.isError, text: result.content.flatMap(block => block.type === 'text' ? [block.text] : []).join('') }
-  } finally {
-    toolSet.dispose()
-  }
+  const result = await executeToolFixture(ctx, {
+    signal: SIGNAL, callId: brandString<ToolCallId>(`members-${owner.id}`), name: 'group_members', arguments: {}, agent: owner,
+    toolStep: ToolStep.capture(ctx.tools, owner),
+  })
+  return { isError: result.isError, text: result.content.flatMap(block => block.type === 'text' ? [block.text] : []).join('') }
 }
 
 it('offers the group tools and guidance to a Session once it joins a group, and withdraws them when it leaves', async () => {
@@ -212,4 +204,13 @@ it('applies the member limit from cordis.yml and reopens stored groups after a r
 
 it('fails loading when a limit in cordis.yml is out of range', async () => {
   await expect(boot(await tempRoot(), ['    maxMembersPerGroup: 0'])).rejects.toThrow('maxMembersPerGroup')
+})
+
+it('refuses a group tool call made outside any Agent', async () => {
+  const ctx = await boot(await tempRoot())
+  const result = await executeToolFixture(ctx, {
+    signal: SIGNAL, callId: brandString<ToolCallId>('members-no-agent'), name: 'group_members', arguments: {},
+  })
+  expect(result.isError).toBe(true)
+  expect(result.content.flatMap(block => block.type === 'text' ? [block.text] : []).join('')).toContain('group_members requires a calling Agent')
 })

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { allowAllAccess, bindSnapshotSelector, contextMenuHook, makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
+import { allowAllAccess, bindSnapshotSelector, contextMenuHook, makeTranslate, responsiveHooks, themeHooks } from '@deepseek-ai/dsh-client-test-runtime'
 import type { SessionListState } from '@deepseek-ai/dsh-api-session-controller/client'
 import type { WorkspaceSnapshot } from '@deepseek-ai/dsh-api-workspace-controller/client'
 import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
@@ -49,9 +49,11 @@ const workspaces: WorkspaceSnapshot = {
 }
 
 /** The hooks every slot occupant receives from the client runtime. */
-function standardProps(): typeof allowAllAccess & Pick<GroupPageProps,
+function standardProps(): typeof allowAllAccess & ReturnType<typeof responsiveHooks> & ReturnType<typeof themeHooks> & Pick<GroupPageProps,
   'useSessions' | 'useWorkspaces' | 'usePanelInfo' | 'useSessionStatus' | 'useSessionRetainInfo' | 'useResource' | 'useContextMenu'> {
   return {
+    ...responsiveHooks(),
+    ...themeHooks(),
     useSessions: select => select(sessions),
     useWorkspaces: select => select(workspaces),
     usePanelInfo: select => select({ activePanelId: null }),

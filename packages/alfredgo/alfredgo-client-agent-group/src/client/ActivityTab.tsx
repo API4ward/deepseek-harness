@@ -1,6 +1,6 @@
 /** Assignments of one group, newest first. */
 import type { ReactNode } from 'react'
-import { Tag } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Tag } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { AgentGroup, AgentGroupMemberId } from '@deepseek-ai/dsh-alfredgo-agent-group/client'
 import type { GroupPageProps } from './GroupPage.tsx'
 import css from './GroupPage.module.css'

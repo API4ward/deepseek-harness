@@ -1,6 +1,6 @@
 /** One group's settings and members: edit the group, create a member, attach an existing Session, and manage each member. */
 import { useMemo, useState, type ReactNode } from 'react'
-import { Button, Input, Modal, Tag } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Button, Input, Modal, Tag } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { AgentGroup, AgentGroupMember } from '@deepseek-ai/dsh-alfredgo-agent-group/client'
 import type { SessionId } from '@deepseek-ai/dsh-session/types'
 import type { GroupPageProps } from './GroupPage.tsx'

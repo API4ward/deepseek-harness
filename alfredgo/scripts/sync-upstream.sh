@@ -8,7 +8,7 @@ set -euo pipefail
 repo_root=$(git rev-parse --show-toplevel)
 cd "$repo_root"
 
-upstream_repo=${UPSTREAM_REPO:-deepseek-harness/deepseek-harness}
+upstream_repo=${UPSTREAM_REPO:-deepseek-ai/deepseek-harness}
 upstream_url=${UPSTREAM_URL:-https://github.com/${upstream_repo}.git}
 ref=${1:-upstream/master}
 branch="sync/upstream-$(date +%Y-%m-%d)"

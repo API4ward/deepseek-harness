@@ -190,7 +190,7 @@ interface AgentGroupMessageSource {
 - **Remote 方法名**：组群的增删改在 Remote 上叫 `createGroup`、`updateGroup`、`removeGroup`，因为每个 Remote 命名空间都保留了 `remove`。服务自身的方法仍是 `create`、`update`、`remove`。
 - **拒绝代码**：所有拒绝在 Remote 上是同一个错误 `agent-group/refused`，具体原因在 `details.code` 里（如 `cycle`、`conflict`、`session-in-use`），成环时 `details.cycle` 带上环上的成员名。
 - **读取方法**：没有单独的 `list`、`get`、`assignments`；`snapshot` 和 `watch` 一次给出全部组群和保留的分派记录。`memberOfSession` 实现为 `membershipOf` 和同步的 `isMember`。
-- **没有 `agent-group/changed` 事件**：`watch` 流已经覆盖了客户端刷新，事件没有使用方，所以没有加。
+- **事件名与用途不同**：客户端刷新用 `watch` 流，不需要 Host 事件。Host 端的 `agent-group/change` 事件在 2026-11-30 同步上游时加入（无 `d` 结尾），只供组群工具插件在成员变动提交后同步刷新各 Agent 的工具；上游删除了按条件注册工具的 `when`，改为 `AgentToolRegistry` 按 Agent 设置可见工具。
 - **分派消息多了一行**：消息第二行写明收件成员的名字和职责。真实模型联调时，下级曾把自己当成负责人来回答，加上这一行后不再出现。
 - **会话里的显示**：分派和汇报在会话里显示为程序投递消息通用的折叠卡片，没有做组群专用卡片。
 - **循环检查有两份**：浏览器包不能导入 Host 代码，页面自己做一次检查用于即时提示，保存时由 Host 判定。
