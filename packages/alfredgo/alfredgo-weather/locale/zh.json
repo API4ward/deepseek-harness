@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "天气",
+    "description": "展示当前天气并每隔几分钟刷新；agent 通过 @weather 读取天气，也可以修改地点和选项。"
+  }
+}

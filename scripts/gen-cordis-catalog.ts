@@ -57,6 +57,8 @@ export const SERVICE_PAGE: Record<string, string> = {
   secretApprover: 'credentials.md',
   // ALFREDGO: AG-3 agent groups, see alfredgo/PATCHES.md.
   agentGroups: 'agent-team.md',
+  // ALFREDGO: AG-4 weather app, see alfredgo/PATCHES.md.
+  weather: 'web.md',
   speechController: 'voice-input.md',
   textToSpeech: 'read-aloud.md',
   readAloud: 'read-aloud.md',
@@ -1232,6 +1234,16 @@ export const TYPE_LINK_EXEMPTIONS: Readonly<Record<string, string>> = {
   AgentGroupSnapshot: 'packages/alfredgo/alfredgo-agent-group/README.md',
   AgentGroupUpdateMemberRequest: 'packages/alfredgo/alfredgo-agent-group/README.md',
   AgentGroupUpdateRequest: 'packages/alfredgo/alfredgo-agent-group/README.md',
+  // ALFREDGO: AG-4 weather app, see alfredgo/PATCHES.md.
+  WeatherData: 'packages/alfredgo/alfredgo-weather/README.md',
+  WeatherErrorCode: 'packages/alfredgo/alfredgo-weather/README.md',
+  WeatherFailure: 'packages/alfredgo/alfredgo-weather/README.md',
+  WeatherLang: 'packages/alfredgo/alfredgo-weather/README.md',
+  WeatherParams: 'packages/alfredgo/alfredgo-weather/README.md',
+  WeatherReading: 'packages/alfredgo/alfredgo-weather/README.md',
+  WeatherSnapshot: 'packages/alfredgo/alfredgo-weather/README.md',
+  WeatherTrigger: 'packages/alfredgo/alfredgo-weather/README.md',
+  WeatherValue: 'packages/alfredgo/alfredgo-weather/README.md',
   ActionCardDecision: 'packages/interaction/action-cards/README.md',
   ActionCardId: 'packages/interaction/action-cards/README.md',
   ActionCardKind: 'packages/interaction/action-cards/README.md',

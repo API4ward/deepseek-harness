@@ -282,6 +282,17 @@ describe('BrowserAuth', () => {
     ))).toBe(true)
   })
 
+  it('uses a configured launch token in the entry URL and the exchange instead of a random one', async () => {
+    const fixed = 'fixed-launch-token-0123456789abcdefghij'
+    const auth = await BrowserAuth.create({}, credentials(new RecordCredentials()), 30, fixed)
+    expect(new URL(auth.authenticatedUrl('http://127.0.0.1:3080/')).searchParams.get('token')).toBe(fixed)
+    const exchanged = response()
+    expect(auth.authorizeIndex(request(`/?token=${fixed}`), exchanged.value)).toBe(false)
+    expect(exchanged.state.status).toBe(303)
+    const other = await BrowserAuth.create({}, credentials(new RecordCredentials()), 30)
+    expect(new URL(other.authenticatedUrl('http://127.0.0.1:3080/')).searchParams.get('token')).not.toBe(fixed)
+  })
+
   it('accepts the cookie for index serving and gives every unauthenticated request one response', async () => {
     const auth = await createAuth(new RecordCredentials())
     const { cookie } = exchange(auth)

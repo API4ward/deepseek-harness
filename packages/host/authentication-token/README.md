@@ -30,6 +30,7 @@ Mount this function plugin beside Connection and Credentials. It also injects `c
 | Field | Default | Meaning |
 |---|---|---|
 | `cookieMaxAgeDays` | `30` | Absolute browser and API Cookie lifetime in days |
+| `launchToken` | none | Fixed launch token of at least 32 base64url characters; without it each process generates a random token. Anyone who has a fixed token can sign in until it is changed, so keep it in a local profile patch, never in the repository. |
 
 Configure `printUrl` and `openBrowser` on the WebApp runtime, not this plugin. Authentication remains available without startup publication.
 

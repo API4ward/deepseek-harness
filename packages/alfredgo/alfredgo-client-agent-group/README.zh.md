@@ -25,7 +25,7 @@ kind: "package-reference"
 <a id="use-this-package"></a>
 ## 使用这个包
 
-通过 [`alfredgo/overlays/agent-group.overlay.yml`](../../../alfredgo/overlays/agent-group.overlay.yml) 和组群服务、组群工具一起加载。之后侧边栏导航里会出现**组群**。
+在**插件**中打开**组群**；[组群 bundle](../alfredgo-agent-group-bundle/README.zh.md) 把这个页面和组群服务、组群工具一起加载。之后侧边栏导航里会出现**组群**。
 
 ### 组群和成员
 

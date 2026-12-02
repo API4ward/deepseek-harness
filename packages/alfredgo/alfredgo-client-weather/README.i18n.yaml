@@ -1,0 +1,49 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/alfredgo/alfredgo-client-weather/README.md
+/:
+  en: 20fe2b9f8c2a3525
+  zh: f375f17e3115b13a
+/deepseek-ai-dsh-alfredgo-client-weather:
+  en: 75c0df65aec46cae
+  zh: 779ff2e1ea6ac226
+/deepseek-ai-dsh-alfredgo-client-weather/summary:
+  en: 1fb995b5ee9f5110
+  zh: 8cfba9e28aff9ae7
+/deepseek-ai-dsh-alfredgo-client-weather/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: d1dd8acce9a0d653
+/deepseek-ai-dsh-alfredgo-client-weather/use-this-package:
+  en: 718caf1969e882ff
+  zh: 58c2f6766716fd85
+/deepseek-ai-dsh-alfredgo-client-weather/use-this-package/the-reading:
+  en: ddce0366a34cff1c
+  zh: c3c849e40e322b93
+/deepseek-ai-dsh-alfredgo-client-weather/use-this-package/refreshing:
+  en: e8ad079cc8644635
+  zh: 8c5a3ae88e6c80e2
+/deepseek-ai-dsh-alfredgo-client-weather/use-this-package/mentioning-the-weather:
+  en: e7d7541a75a13c9d
+  zh: 057fa58788ad1771
+/deepseek-ai-dsh-alfredgo-client-weather/use-this-package/settings:
+  en: 8246c47215a282a7
+  zh: fe507f2529f144e1
+/deepseek-ai-dsh-alfredgo-client-weather/understand-the-implementation:
+  en: 159247202afe9539
+  zh: e89d914b51553569
+/deepseek-ai-dsh-alfredgo-client-weather/further-exploration:
+  en: 7f18099d3234a5c1
+  zh: 3c042df6229fe732
+/deepseek-ai-dsh-alfredgo-client-weather/model-experience:
+  en: 631cfd3ebf7ebba5
+  zh: a45bd2370d2a1b02
+/deepseek-ai-dsh-alfredgo-client-weather/model-experience/kv-cache-effect:
+  en: 48ab8b072e584227
+  zh: 18e51c9901cb10bf
+/deepseek-ai-dsh-alfredgo-client-weather/known-limitations-and-deferred-work:
+  en: 9bb0d6d0d1503d1d
+  zh: 33c5236dbd2f76ac
+/deepseek-ai-dsh-alfredgo-client-weather/known-limitations-and-deferred-work/dev-note:
+  en: ec4c9d2c1a305ce5
+  zh: f911a954d3a84d0e

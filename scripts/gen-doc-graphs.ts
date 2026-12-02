@@ -147,6 +147,15 @@ const SERVICE_ROLES: ServiceRole[] = [
     consumers: ['alfredgo-tool-agent-group', 'alfredgo-client-agent-group'],
     note: 'Keeps groups of long-lived agents joined by an acyclic graph of reporting lines, and delivers assignments and reports between member Sessions.',
   },
+  // ALFREDGO: AG-4 weather app, see alfredgo/PATCHES.md.
+  {
+    key: 'weather',
+    pkg: 'alfredgo-weather',
+    title: 'AlfredGo weather app',
+    mode: 'service',
+    consumers: ['alfredgo-client-weather'],
+    note: 'Keeps the query parameters and latest reading of a weather service, fetches on a schedule and on request, and offers them to agents as tools and the @weather mention.',
+  },
   {
     key: 'deepseekChatImport',
     pkg: 'deepseek-chat-import',

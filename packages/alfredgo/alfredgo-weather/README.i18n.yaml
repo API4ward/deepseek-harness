@@ -1,0 +1,70 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/alfredgo/alfredgo-weather/README.md
+/:
+  en: 3624018c78587624
+  zh: ba4da1466b2530e4
+/deepseek-ai-dsh-alfredgo-weather:
+  en: 65453fd4295b0f28
+  zh: 47b408d8f54a295a
+/deepseek-ai-dsh-alfredgo-weather/summary:
+  en: 1cf9d2701492630d
+  zh: a4cd4a935042cc0b
+/deepseek-ai-dsh-alfredgo-weather/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: d1dd8acce9a0d653
+/deepseek-ai-dsh-alfredgo-weather/use-this-package:
+  en: 4e6d03965a57d711
+  zh: d03e3fef7f56f025
+/deepseek-ai-dsh-alfredgo-weather/use-this-package/configuration:
+  en: 0b51fdc4a00cdd46
+  zh: 755e1443d2923d74
+/deepseek-ai-dsh-alfredgo-weather/use-this-package/parameters:
+  en: a5bd9d16ebf8c82c
+  zh: 11a37be92c80f8fa
+/deepseek-ai-dsh-alfredgo-weather/use-this-package/schedule:
+  en: e5be17810934870c
+  zh: 48ba6344779a09c1
+/deepseek-ai-dsh-alfredgo-weather/use-this-package/service-api:
+  en: b88fcaa271a5474f
+  zh: a4b49cf6d6dc6510
+/deepseek-ai-dsh-alfredgo-weather/understand-the-implementation:
+  en: a85cdb0623cfef6c
+  zh: e7417a10e94e9fba
+/deepseek-ai-dsh-alfredgo-weather/further-exploration:
+  en: aab9c41ccfb169c5
+  zh: 8e1403070c8be26c
+/deepseek-ai-dsh-alfredgo-weather/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/deepseek-ai-dsh-alfredgo-weather/model-experience/the-weather-tools:
+  en: 0c5f0f4cc6d518f8
+  zh: a92a12b36bb767c1
+/deepseek-ai-dsh-alfredgo-weather/model-experience/the-weather-tools/what-the-model-sees:
+  en: 8883ee49e98af576
+  zh: cce25f0ed15c2038
+/deepseek-ai-dsh-alfredgo-weather/model-experience/the-weather-tools/token-effect:
+  en: 26254726676b3933
+  zh: bc1d9c08893a5671
+/deepseek-ai-dsh-alfredgo-weather/model-experience/the-weather-tools/kv-cache-effect:
+  en: 60dabe66e61ffa85
+  zh: 6e273cdd861e3df2
+/deepseek-ai-dsh-alfredgo-weather/model-experience/the-weather-mention:
+  en: 6e6e3a675c4fb9bd
+  zh: 9cf1f00502212fbe
+/deepseek-ai-dsh-alfredgo-weather/model-experience/the-weather-mention/what-the-model-sees:
+  en: 695c15ff6ebc1ac6
+  zh: 9a39ef98d9ce26a3
+/deepseek-ai-dsh-alfredgo-weather/model-experience/the-weather-mention/token-effect:
+  en: 29982d0e06c44d72
+  zh: acf05dd0e446a6f5
+/deepseek-ai-dsh-alfredgo-weather/model-experience/the-weather-mention/kv-cache-effect:
+  en: 1a2af5e051b5315a
+  zh: b2fc4954d4c50212
+/deepseek-ai-dsh-alfredgo-weather/known-limitations-and-deferred-work:
+  en: a0c4abe347c6b7ff
+  zh: 95d95cdab3ddf1cb
+/deepseek-ai-dsh-alfredgo-weather/known-limitations-and-deferred-work/dev-note:
+  en: f37974972c604c03
+  zh: 410d343f9e752bc0

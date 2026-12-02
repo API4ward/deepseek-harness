@@ -25,6 +25,9 @@ flowchart LR
   svc_agentGroups["ctx.agentGroups<br/>AlfredGo agent groups"]
   pkg_alfredgo_tool_agent_group["alfredgo-tool-agent-group"]
   pkg_alfredgo_client_agent_group["alfredgo-client-agent-group"]
+  pkg_alfredgo_weather["alfredgo-weather"]
+  svc_weather["ctx.weather<br/>AlfredGo weather app"]
+  pkg_alfredgo_client_weather["alfredgo-client-weather"]
   pkg_deepseek_chat_import["deepseek-chat-import"]
   svc_deepseekChatImport["ctx.deepseekChatImport<br/>DeepSeek chat export import"]
   pkg_headless["headless"]
@@ -376,6 +379,7 @@ flowchart LR
   pkg_agent_team --> svc_agentTeams
   pkg_alfredgo_agent_group --> svc_agentGroups
   pkg_alfredgo_secret_approver --> svc_secretApprover
+  pkg_alfredgo_weather --> svc_weather
   pkg_api_gateway --> svc_typertGateway
   pkg_api_job_controller --> svc_jobController
   pkg_api_remote_access --> svc_remoteAccess
@@ -724,6 +728,7 @@ flowchart LR
   svc_typert --> pkg_api_gateway
   svc_typert --> pkg_typert_loader
   svc_userQuestions --> pkg_tool_ask_user
+  svc_weather --> pkg_alfredgo_client_weather
   svc_web --> pkg_tool_web
   svc_webApp --> pkg_harness_dev_context
   svc_webServer --> pkg_client_connection
@@ -758,6 +763,7 @@ flowchart LR
 | `ctx.pluginRecommendations` | `service` | [`plugin-recommendations`](../packages/extensions/plugin-recommendations) | - | [`client-ui-plugin-recommendations`](../packages/client/ui-plugin-recommendations) | - | 读取官方插件卡片的当前目录文本，并在用户点击后通过配置插件管理器启用该插件。 |
 | `ctx.secretApprover` | `service` | [`alfredgo-secret-approver`](../packages/alfredgo/alfredgo-secret-approver) | - | [`alfredgo-client-secret-approver`](../packages/alfredgo/alfredgo-client-secret-approver) | - | 把浏览器审批端白名单内的调用转发到配置的 AgentSecret relay；请求和响应只含签名文本和密封数据。 |
 | `ctx.agentGroups` | `service` | [`alfredgo-agent-group`](../packages/alfredgo/alfredgo-agent-group) | - | [`alfredgo-tool-agent-group`](../packages/alfredgo/alfredgo-tool-agent-group), [`alfredgo-client-agent-group`](../packages/alfredgo/alfredgo-client-agent-group) | - | 保存由无环隶属关系图连接的长期 agent 组群，并在成员会话之间投递分派和汇报。 |
+| `ctx.weather` | `service` | [`alfredgo-weather`](../packages/alfredgo/alfredgo-weather) | - | [`alfredgo-client-weather`](../packages/alfredgo/alfredgo-client-weather) | - | 保存天气服务的查询参数和最新读数，按计划和按需读取，并通过工具和 @weather 提及提供给 agent。 |
 | `ctx.deepseekChatImport` | `service` | [`deepseek-chat-import`](../packages/experimental/deepseek-chat-import) | - | - | - | 提供仅 owner 可用的上传路由，把 DeepSeek 会话导出的每个对话导入为一个会话，并提供浏览器先行检查的上传上限。 |
 | `ctx.headlessStartup` | `core` | [`headless`](../packages/bundle/headless) | - | [`headless`](../packages/bundle/headless) | - | 将解析后的任务和运行选项提供给无界面运行器及其 sandbox-policy 配置。 |
 | `ctx.im` | `service` | [`im`](../packages/experimental/im) | - | [`im-session-commands`](../packages/experimental/im-session-commands) | - | Owns durable intake, the hosted sessions of every admitted chat, and explicitly authorized reads and publications. |

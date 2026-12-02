@@ -125,9 +125,11 @@ flowchart TD
     pkg_alfredgo_agent_group["alfredgo-agent-group"]
     pkg_alfredgo_client_agent_group["alfredgo-client-agent-group"]
     pkg_alfredgo_client_secret_approver["alfredgo-client-secret-approver"]
+    pkg_alfredgo_client_weather["alfredgo-client-weather"]
     pkg_alfredgo_secret_approver["alfredgo-secret-approver"]
     pkg_alfredgo_secret_guard["alfredgo-secret-guard"]
     pkg_alfredgo_tool_agent_group["alfredgo-tool-agent-group"]
+    pkg_alfredgo_weather["alfredgo-weather"]
   end
   subgraph group_api["packages/api"]
     pkg_api_gateway["api-gateway"]
@@ -1021,6 +1023,11 @@ flowchart TD
   pkg_plan_mode --> pkg_system_prompt
   pkg_plan_mode --> pkg_tools
   pkg_plan_mode --> pkg_user_questions
+  pkg_alfredgo_weather --> pkg_agent
+  pkg_alfredgo_weather --> pkg_llm
+  pkg_alfredgo_weather --> pkg_storage_domain
+  pkg_alfredgo_weather --> pkg_tools
+  pkg_alfredgo_weather --> pkg_typert_protocol
   pkg_command_compact --> pkg_commands
   pkg_command_compact --> pkg_compaction
   pkg_compaction_image_offload --> pkg_agent
@@ -1777,6 +1784,7 @@ flowchart TD
 | [`fs-patch`](../packages/fs/fs-patch) | `fs` | — |
 | [`alfredgo-client-agent-group`](../packages/alfredgo/alfredgo-client-agent-group) | `alfredgo` | — |
 | [`alfredgo-client-secret-approver`](../packages/alfredgo/alfredgo-client-secret-approver) | `alfredgo` | — |
+| [`alfredgo-client-weather`](../packages/alfredgo/alfredgo-client-weather) | `alfredgo` | — |
 | [`api-gateway`](../packages/api/gateway) | `api` | — |
 | [`api-job-controller`](../packages/api/job-controller) | `api` | — |
 | [`api-remote-access`](../packages/api/remote-access) | `api` | — |
@@ -2065,6 +2073,7 @@ flowchart TD
 | [`tool-web`](../packages/web/tool-web) | `web` | [`agent`](../packages/core/agent), [`llm`](../packages/llm/llm), [`system-prompt`](../packages/core/system-prompt), [`tools`](../packages/core/tools), [`web`](../packages/web/web) |
 | [`tool-todo`](../packages/todo/tool-todo) | `todo` | [`agent`](../packages/core/agent), [`llm`](../packages/llm/llm), [`session`](../packages/core/session), [`session-projection`](../packages/session/session-projection), [`tools`](../packages/core/tools) |
 | [`plan-mode`](../packages/plan/plan-mode) | `plan` | [`agent`](../packages/core/agent), [`commands`](../packages/interaction/commands), [`error`](../packages/util/error), [`llm`](../packages/llm/llm), [`session`](../packages/core/session), [`session-projection`](../packages/session/session-projection), [`system-prompt`](../packages/core/system-prompt), [`tools`](../packages/core/tools), [`user-questions`](../packages/interaction/user-questions) |
+| [`alfredgo-weather`](../packages/alfredgo/alfredgo-weather) | `alfredgo` | [`agent`](../packages/core/agent), [`llm`](../packages/llm/llm), [`storage-domain`](../packages/storage/storage-domain), [`tools`](../packages/core/tools), [`typert-protocol`](../packages/typert/protocol) |
 | [`command-compact`](../packages/compaction/command-compact) | `compaction` | [`commands`](../packages/interaction/commands), [`compaction`](../packages/compaction/compaction) |
 | [`compaction-image-offload`](../packages/compaction/compaction-image-offload) | `compaction` | [`agent`](../packages/core/agent), [`compaction`](../packages/compaction/compaction), [`llm`](../packages/llm/llm), [`session`](../packages/core/session) |
 | [`agent-instructions`](../packages/context/agent-instructions) | `context` | [`agent`](../packages/core/agent), [`fs`](../packages/fs/fs), [`home-paths`](../packages/util/home-paths), [`llm`](../packages/llm/llm), [`session`](../packages/core/session), [`tools`](../packages/core/tools), [`working-directory`](../packages/session/working-directory) |

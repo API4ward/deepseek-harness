@@ -157,6 +157,63 @@ The HTTP provider does not restrict destination addresses: `web_fetch` reaches l
 
 Generated from source by `scripts/gen-cordis-catalog.ts` (verified fresh by `pnpm run verify-cordis-catalog` in doc-sync; regenerate with `pnpm run gen-cordis-catalog`) — the language sides differ only in locale-specific paired document paths. Signature blocks use a `ts cordis-catalog` fence and keep the original source JSDoc; dispatch modes are defined in the [primer](../cordis-primer.md#dispatch-modes), and the framework-inherited `ctx` API lives in [cordis-api/inherited.md](../cordis-api/inherited.md).
 
+<a id="ctxweather--weatherservice"></a>
+
+### `ctx.weather` — `WeatherService`
+
+The weather app's Host side. All state changes run on one chain; a fetch requested while another with the same parameters runs joins it.
+
+```ts cordis-catalog
+/**
+ * Read the app state.
+ * @returns parameters, latest reading, latest failure, and schedule.
+ */
+@Remote async snapshot(): Promise<WeatherSnapshot>
+
+/**
+ * Follow the app state.
+ * @param signal - cancellation owned by the Remote stream carrier.
+ * @returns the current snapshot, then one after each change.
+ */
+@Remote({ mode: 'stream' }) async *watch(signal: AbortSignal): AsyncIterable<WeatherSnapshot>
+
+/**
+ * Fetch now for the user.
+ * @returns the state after the fetch, with its failure when it failed.
+ */
+@Remote async refresh(): Promise<WeatherSnapshot>
+
+/**
+ * Replace the query parameters for the user, then fetch with them.
+ * @param params - the complete new parameters; an absent field is cleared.
+ * @returns the state after the fetch.
+ * @throws {RemoteError} `weather/refused` with `invalid-params` when a field is malformed.
+ */
+@Remote async setParams(params: WeatherParams): Promise<WeatherSnapshot>
+
+/**
+ * The latest reading for the current parameters, fetching when there is none,
+ * it was taken with other parameters, or `refresh` is set.
+ * @param trigger - who asks.
+ * @param refresh - fetch even when a current reading exists.
+ * @param signal - the caller's cancellation; a shared fetch keeps running for others.
+ * @returns the reading.
+ * @throws {WeatherError} `fetch-failed` when a needed fetch fails.
+ */
+async read(trigger: WeatherTrigger, refresh: boolean, signal?: AbortSignal): Promise<WeatherReading>
+
+/**
+ * Replace the query parameters. The next fetch uses them; this call does not fetch.
+ * @param params - the complete new parameters; an absent field is cleared.
+ * @param trigger - who changes them; named in the refusal message.
+ * @returns the stored parameters.
+ * @throws {WeatherError} `invalid-params` when a field is malformed.
+ */
+async configure(params: WeatherParams, trigger: WeatherTrigger): Promise<WeatherParams>
+```
+
+Source: [`packages/alfredgo/alfredgo-weather/src/index.ts`](../../packages/alfredgo/alfredgo-weather/src/index.ts)
+
 <a id="ctxweb--webruntime"></a>
 
 ### `ctx.web` — `WebRuntime`

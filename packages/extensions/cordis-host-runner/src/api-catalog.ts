@@ -5715,6 +5715,52 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
     ],
   },
   {
+    key: 'weather',
+    summary: 'The weather app\'s Host side.',
+    description: 'The weather app\'s Host side. All state changes run on one chain; a fetch requested while another with the same parameters runs joins it.',
+    methods: [
+      {
+        signature: '@Remote async snapshot(): Promise<WeatherSnapshot>',
+        description: 'Read the app state.',
+        parameters: [],
+        returns: 'parameters, latest reading, latest failure, and schedule.',
+      },
+      {
+        signature: '@Remote({ mode: \'stream\' }) async *watch(signal: AbortSignal): AsyncIterable<WeatherSnapshot>',
+        description: 'Follow the app state.',
+        parameters: [{ name: 'signal', description: 'cancellation owned by the Remote stream carrier.' }],
+        returns: 'the current snapshot, then one after each change.',
+      },
+      {
+        signature: '@Remote async refresh(): Promise<WeatherSnapshot>',
+        description: 'Fetch now for the user.',
+        parameters: [],
+        returns: 'the state after the fetch, with its failure when it failed.',
+      },
+      {
+        signature: '@Remote async setParams(params: WeatherParams): Promise<WeatherSnapshot>',
+        description: 'Replace the query parameters for the user, then fetch with them.',
+        parameters: [{ name: 'params', description: 'the complete new parameters; an absent field is cleared.' }],
+        returns: 'the state after the fetch.',
+        throws: ['{RemoteError} `weather/refused` with `invalid-params` when a field is malformed.'],
+      },
+      {
+        signature: 'async read(trigger: WeatherTrigger, refresh: boolean, signal?: AbortSignal): Promise<WeatherReading>',
+        description: 'The latest reading for the current parameters, fetching when there is none, it was taken with other parameters, or `refresh` is set.',
+        parameters: [{ name: 'trigger', description: 'who asks.' }, { name: 'refresh', description: 'fetch even when a current reading exists.' }, { name: 'signal', description: 'the caller\'s cancellation; a shared fetch keeps running for others.' }],
+        returns: 'the reading.',
+        throws: ['{WeatherError} `fetch-failed` when a needed fetch fails.'],
+      },
+      {
+        signature: 'async configure(params: WeatherParams, trigger: WeatherTrigger): Promise<WeatherParams>',
+        description: 'Replace the query parameters. The next fetch uses them; this call does not fetch.',
+        parameters: [{ name: 'params', description: 'the complete new parameters; an absent field is cleared.' }, { name: 'trigger', description: 'who changes them; named in the refusal message.' }],
+        returns: 'the stored parameters.',
+        throws: ['{WeatherError} `invalid-params` when a field is malformed.'],
+      },
+    ],
+  },
+  {
     key: 'web',
     summary: 'The web access service.',
     description: 'The web access service. Registered as `ctx.web` (one instance per context) and exposed to Clients as the `web` Remote namespace (`listProviders`).\n\nSelection semantics (resolved at execution time, never order-dependent):\n\n- A configured id that is registered and `available()` → that provider.\n- A configured id not registered → `WEB_PROVIDER_CONFIGURED_MISSING`.\n- A configured id registered but unavailable → `WEB_PROVIDER_CONFIGURED_UNAVAILABLE`.\n- No search id configured, and the provider assigned to the route of the model request the search serves is usable → that provider: `deepseek-official` (Messages search) on the `deepseek-official` and `deepseek-account` routes, `deepseek-search-api` on every other route and outside a model request.\n- No id configured, exactly one registered usable provider → that provider.\n- No id configured, multiple usable providers → `WEB_PROVIDER_AMBIGUOUS`.\n- No id configured, no usable provider → `WEB_PROVIDER_UNAVAILABLE`.',
@@ -12991,6 +13037,38 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'VoiceSelection',
     declaration: 'export interface VoiceSelection {\n    readonly voice: string;\n}',
+  },
+  {
+    name: 'WeatherData',
+    declaration: 'export interface WeatherData {\n    [key: string]: WeatherValue;\n}',
+  },
+  {
+    name: 'WeatherFailure',
+    declaration: 'export interface WeatherFailure {\n    readonly at: string;\n    readonly trigger: WeatherTrigger;\n    readonly message: string;\n}',
+  },
+  {
+    name: 'WeatherLang',
+    declaration: 'export type WeatherLang = \'zh\' | \'en\';',
+  },
+  {
+    name: 'WeatherParams',
+    declaration: 'export interface WeatherParams {\n    readonly city?: string;\n    readonly adcode?: string;\n    readonly lang?: WeatherLang;\n    readonly extended?: boolean;\n    readonly forecast?: boolean;\n    readonly hourly?: boolean;\n    readonly minutely?: boolean;\n    readonly indices?: boolean;\n}',
+  },
+  {
+    name: 'WeatherReading',
+    declaration: 'export interface WeatherReading {\n    readonly fetchedAt: string;\n    readonly params: WeatherParams;\n    readonly trigger: WeatherTrigger;\n    readonly data: WeatherData;\n}',
+  },
+  {
+    name: 'WeatherSnapshot',
+    declaration: 'export interface WeatherSnapshot {\n    readonly params: WeatherParams;\n    readonly latest?: WeatherReading;\n    readonly failure?: WeatherFailure;\n    readonly refreshing: boolean;\n    readonly refreshIntervalMs: number;\n    readonly nextRefreshAt?: string;\n}',
+  },
+  {
+    name: 'WeatherTrigger',
+    declaration: 'export type WeatherTrigger = \'schedule\' | \'user\' | \'agent\' | \'mention\';',
+  },
+  {
+    name: 'WeatherValue',
+    declaration: 'export type WeatherValue = string | number | boolean | null | WeatherValue[] | {\n    [key: string]: WeatherValue;\n};',
   },
   {
     name: 'WebAdmission',

@@ -25,7 +25,7 @@ This browser plugin adds the **Groups** page to the DHS client. On it the user c
 <a id="use-this-package"></a>
 ## Use this package
 
-Load it with the group service and the group tools through [`alfredgo/overlays/agent-group.overlay.yml`](../../../alfredgo/overlays/agent-group.overlay.yml). **Groups** then appears in the sidebar navigation.
+Switch on **Agent groups** in **Plugins**; the [agent groups bundle](../alfredgo-agent-group-bundle/README.md) loads this page with the group service and the group tools. **Groups** then appears in the sidebar navigation.
 
 ### Groups and members
 

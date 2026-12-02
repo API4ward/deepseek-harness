@@ -1,0 +1,37 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/alfredgo/alfredgo-agent-group-bundle/README.md
+/:
+  en: 5c43fe21d7a13c02
+  zh: 8a2c2e6cd8529e89
+/deepseek-ai-dsh-alfredgo-agent-group-bundle:
+  en: e757df3c29cd38e7
+  zh: 43604b2cb9a66733
+/deepseek-ai-dsh-alfredgo-agent-group-bundle/summary:
+  en: 523b910ab9b90a33
+  zh: cf3a157ad3e89189
+/deepseek-ai-dsh-alfredgo-agent-group-bundle/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: d1dd8acce9a0d653
+/deepseek-ai-dsh-alfredgo-agent-group-bundle/use-this-package:
+  en: 5132231c07735a8f
+  zh: 9d88baca6e5de867
+/deepseek-ai-dsh-alfredgo-agent-group-bundle/understand-the-implementation:
+  en: 92c2cb13283871f3
+  zh: 3129a16c3763e67e
+/deepseek-ai-dsh-alfredgo-agent-group-bundle/further-exploration:
+  en: 52f2283c958f62e2
+  zh: d869d9b5cb382d5b
+/deepseek-ai-dsh-alfredgo-agent-group-bundle/model-experience:
+  en: 5b245c5b1383711a
+  zh: a8e53a44aa770687
+/deepseek-ai-dsh-alfredgo-agent-group-bundle/model-experience/kv-cache-effect:
+  en: df21a58a8ee5d5ca
+  zh: f7666f3250014cf8
+/deepseek-ai-dsh-alfredgo-agent-group-bundle/known-limitations-and-deferred-work:
+  en: 7010f0fdde0644da
+  zh: 4e88064ed0162003
+/deepseek-ai-dsh-alfredgo-agent-group-bundle/known-limitations-and-deferred-work/dev-note:
+  en: 279d01435256cd2a
+  zh: a4a4e16659fe3449

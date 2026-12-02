@@ -23,6 +23,9 @@ flowchart LR
   svc_agentGroups["ctx.agentGroups<br/>AlfredGo agent groups"]
   pkg_alfredgo_tool_agent_group["alfredgo-tool-agent-group"]
   pkg_alfredgo_client_agent_group["alfredgo-client-agent-group"]
+  pkg_alfredgo_weather["alfredgo-weather"]
+  svc_weather["ctx.weather<br/>AlfredGo weather app"]
+  pkg_alfredgo_client_weather["alfredgo-client-weather"]
   pkg_deepseek_chat_import["deepseek-chat-import"]
   svc_deepseekChatImport["ctx.deepseekChatImport<br/>DeepSeek chat export import"]
   pkg_headless["headless"]
@@ -374,6 +377,7 @@ flowchart LR
   pkg_agent_team --> svc_agentTeams
   pkg_alfredgo_agent_group --> svc_agentGroups
   pkg_alfredgo_secret_approver --> svc_secretApprover
+  pkg_alfredgo_weather --> svc_weather
   pkg_api_gateway --> svc_typertGateway
   pkg_api_job_controller --> svc_jobController
   pkg_api_remote_access --> svc_remoteAccess
@@ -722,6 +726,7 @@ flowchart LR
   svc_typert --> pkg_api_gateway
   svc_typert --> pkg_typert_loader
   svc_userQuestions --> pkg_tool_ask_user
+  svc_weather --> pkg_alfredgo_client_weather
   svc_web --> pkg_tool_web
   svc_webApp --> pkg_harness_dev_context
   svc_webServer --> pkg_client_connection
@@ -756,6 +761,7 @@ flowchart LR
 | `ctx.pluginRecommendations` | `service` | [`plugin-recommendations`](../packages/extensions/plugin-recommendations) | - | [`client-ui-plugin-recommendations`](../packages/client/ui-plugin-recommendations) | - | Reads the current catalog text of an official plugin card and enables the plugin through the profile plugin manager after a click. |
 | `ctx.secretApprover` | `service` | [`alfredgo-secret-approver`](../packages/alfredgo/alfredgo-secret-approver) | - | [`alfredgo-client-secret-approver`](../packages/alfredgo/alfredgo-client-secret-approver) | - | Forwards the browser approver's allowlisted calls to the configured AgentSecret relay; bodies hold only signed texts and sealed boxes. |
 | `ctx.agentGroups` | `service` | [`alfredgo-agent-group`](../packages/alfredgo/alfredgo-agent-group) | - | [`alfredgo-tool-agent-group`](../packages/alfredgo/alfredgo-tool-agent-group), [`alfredgo-client-agent-group`](../packages/alfredgo/alfredgo-client-agent-group) | - | Keeps groups of long-lived agents joined by an acyclic graph of reporting lines, and delivers assignments and reports between member Sessions. |
+| `ctx.weather` | `service` | [`alfredgo-weather`](../packages/alfredgo/alfredgo-weather) | - | [`alfredgo-client-weather`](../packages/alfredgo/alfredgo-client-weather) | - | Keeps the query parameters and latest reading of a weather service, fetches on a schedule and on request, and offers them to agents as tools and the @weather mention. |
 | `ctx.deepseekChatImport` | `service` | [`deepseek-chat-import`](../packages/experimental/deepseek-chat-import) | - | - | - | Serves the owner-only upload route that imports each conversation of a DeepSeek chat export as a Session, and the upload limits the browser checks first. |
 | `ctx.headlessStartup` | `core` | [`headless`](../packages/bundle/headless) | - | [`headless`](../packages/bundle/headless) | - | Supplies parsed task and run options to the headless runner and its sandbox-policy configuration. |
 | `ctx.im` | `service` | [`im`](../packages/experimental/im) | - | [`im-session-commands`](../packages/experimental/im-session-commands) | - | Owns durable intake, the hosted sessions of every admitted chat, and explicitly authorized reads and publications. |

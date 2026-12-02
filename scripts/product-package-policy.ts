@@ -23,6 +23,12 @@ export const PRODUCT_PACKAGE_POLICY: Readonly<Record<string, ProductPackagePolic
   'packages/alfredgo/alfredgo-agent-group': { category: 'optional', reason: 'AlfredGo overlay plugin that keeps agent groups and delivers assignments and reports between member Sessions.' },
   'packages/alfredgo/alfredgo-tool-agent-group': { category: 'optional', reason: 'AlfredGo overlay plugin that offers the group tools to Sessions that are group members.' },
   'packages/alfredgo/alfredgo-client-agent-group': { category: 'optional', reason: 'AlfredGo overlay Client plugin selected together with the agent group service.' },
+  // ALFREDGO: AG-4 weather app, see alfredgo/PATCHES.md.
+  'packages/alfredgo/alfredgo-weather': { category: 'optional', reason: 'AlfredGo overlay plugin that keeps weather readings and offers them to agents.' },
+  'packages/alfredgo/alfredgo-client-weather': { category: 'optional', reason: 'AlfredGo overlay Client plugin selected together with the weather service.' },
+  // ALFREDGO: AG-3/AG-4 bundles, see alfredgo/PATCHES.md.
+  'packages/alfredgo/alfredgo-agent-group-bundle': { category: 'optional', reason: 'AlfredGo optional bundle that switches agent groups on in Plugins.' },
+  'packages/alfredgo/alfredgo-weather-bundle': { category: 'optional', reason: 'AlfredGo optional bundle that switches the weather app on in Plugins.' },
   'packages/session-query/tool-session-list': { category: 'optional', reason: 'Explicitly grants model callers read access to runtime Workspace and Session metadata.' },
   'packages/host/authentication-desktop': { category: 'optional', reason: 'Mounted by the private Desktop Host with its parent-process credential, outside default Web profiles.' },
   'packages/core/agent-tool-presentation': { category: 'optional', reason: 'Deprecated selector retained for existing executor configurations.' },

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Página del tiempo",
+    "description": "Muestra la última lectura del tiempo, la actualiza cuando se pide y edita la ubicación y las opciones."
+  }
+}

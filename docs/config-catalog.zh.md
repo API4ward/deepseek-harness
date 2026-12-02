@@ -294,6 +294,29 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@deepseek-ai/dsh-alfredgo-secret-guard -->
 
+<!-- BEGIN GENERATED config-catalog:@deepseek-ai/dsh-alfredgo-weather -->
+<a id="deepseek-aidsh-alfredgo-weather"></a>
+
+## `@deepseek-ai/dsh-alfredgo-weather`
+
+- `inject`: `storageDomain`
+- `source`: [`packages/alfredgo/alfredgo-weather/src/index.ts:52`](../packages/alfredgo/alfredgo-weather/src/index.ts)
+
+```ts config-catalog
+/** Plugin configuration. */
+export interface Config {
+  /** Weather service URL without a query. */
+  endpoint: string
+  /** Time between scheduled fetches, in milliseconds. */
+  refreshIntervalMs: number
+  /** Longest wait for one response, in milliseconds. */
+  requestTimeoutMs: number
+  /** Most UTF-8 bytes of weather JSON one `@weather` mention adds to the model context. */
+  mentionMaxBytes: number
+}
+```
+<!-- END GENERATED config-catalog:@deepseek-ai/dsh-alfredgo-weather -->
+
 <!-- BEGIN GENERATED config-catalog:@deepseek-ai/dsh-api-gateway -->
 <a id="deepseek-aidsh-api-gateway"></a>
 
@@ -2358,6 +2381,11 @@ export interface Config {
 export interface Config {
   /** Absolute cookie lifetime in days; default 30. */
   cookieMaxAgeDays: number
+  /**
+   * Fixed launch token, at least 32 base64url characters; absent generates a random token per process.
+   * ALFREDGO: AG-4 fixed launch token for the published test instance, see alfredgo/PATCHES.md.
+   */
+  launchToken?: string
 }
 ```
 <!-- END GENERATED config-catalog:@deepseek-ai/dsh-host-authentication-token -->
@@ -6255,6 +6283,7 @@ export interface Config {
 | `@deepseek-ai/dsh-agent` | `sessionProjections` | [`packages/core/agent/src/index.ts`](../packages/core/agent/src/index.ts) |
 | `@deepseek-ai/dsh-alfredgo-client-agent-group` | — | [`packages/alfredgo/alfredgo-client-agent-group/src/index.ts`](../packages/alfredgo/alfredgo-client-agent-group/src/index.ts) |
 | `@deepseek-ai/dsh-alfredgo-client-secret-approver` | — | [`packages/alfredgo/alfredgo-client-secret-approver/src/index.ts`](../packages/alfredgo/alfredgo-client-secret-approver/src/index.ts) |
+| `@deepseek-ai/dsh-alfredgo-client-weather` | — | [`packages/alfredgo/alfredgo-client-weather/src/index.ts`](../packages/alfredgo/alfredgo-client-weather/src/index.ts) |
 | `@deepseek-ai/dsh-alfredgo-tool-agent-group` | `agentGroups` · `tools` · `systemPrompt` · `agents` | [`packages/alfredgo/alfredgo-tool-agent-group/src/index.ts`](../packages/alfredgo/alfredgo-tool-agent-group/src/index.ts) |
 | `@deepseek-ai/dsh-api-remote-access` | — | [`packages/api/remote-access/src/index.ts`](../packages/api/remote-access/src/index.ts) |
 | `@deepseek-ai/dsh-api-remotes` | `typertGateway` | [`packages/api/remotes/src/index.ts`](../packages/api/remotes/src/index.ts) |
@@ -6421,6 +6450,8 @@ export interface Config {
 | `package` | `inject` | `source` |
 | --- | --- | --- |
 | `@deepseek-ai/dsh-agent-loop-testkit` | — | [`packages/test-support/agent-loop-testkit/src/index.ts`](../packages/test-support/agent-loop-testkit/src/index.ts) |
+| `@deepseek-ai/dsh-alfredgo-agent-group-bundle` | — | [`packages/alfredgo/alfredgo-agent-group-bundle/src/index.ts`](../packages/alfredgo/alfredgo-agent-group-bundle/src/index.ts) |
+| `@deepseek-ai/dsh-alfredgo-weather-bundle` | — | [`packages/alfredgo/alfredgo-weather-bundle/src/index.ts`](../packages/alfredgo/alfredgo-weather-bundle/src/index.ts) |
 | `@deepseek-ai/dsh-anonymous-user-id` | — | [`packages/identity/anonymous-user-id/src/index.ts`](../packages/identity/anonymous-user-id/src/index.ts) |
 | `@deepseek-ai/dsh-app-boot` | — | [`packages/boot/app-boot/src/index.ts`](../packages/boot/app-boot/src/index.ts) |
 | `@deepseek-ai/dsh-atomic-write` | — | [`packages/util/atomic-write/src/index.ts`](../packages/util/atomic-write/src/index.ts) |
