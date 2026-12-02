@@ -691,6 +691,8 @@
     { "path": "./packages/alfredgo/alfredgo-agent-group" },
     { "path": "./packages/alfredgo/alfredgo-tool-agent-group" },
     { "path": "./packages/alfredgo/alfredgo-weather" },
+    { "path": "./packages/alfredgo/alfredgo-agent-group-bundle" },
+    { "path": "./packages/alfredgo/alfredgo-weather-bundle" },
     { "path": "./packages/connector/tencent-docs" },
     { "path": "./packages/host/directory-picker" },
     { "path": "./packages/host/directory-picker-auto" },

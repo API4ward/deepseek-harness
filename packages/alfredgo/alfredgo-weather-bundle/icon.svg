@@ -1,0 +1,10 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="14" cy="13" r="6" fill="#FFC65C" />
+  <path d="M12 28H25C28.3137 28 31 25.3137 31 22C31 18.6863 28.3137 16 25 16C24.6 16 24.2 16.04 23.82 16.11C22.66 13.66 20.17 12 17.3 12C13.32 12 10.1 15.22 10.1 19.2V19.3C7.8 19.9 6 22 6 24.5C6 26.43 7.57 28 9.5 28H12Z" fill="url(#weather-cloud)" />
+  <defs>
+    <linearGradient id="weather-cloud" x1="8" y1="14" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9CCBFF" />
+      <stop offset="1" stop-color="#3E58D6" />
+    </linearGradient>
+  </defs>
+</svg>

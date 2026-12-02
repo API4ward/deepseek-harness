@@ -1,0 +1,37 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/alfredgo/alfredgo-weather-bundle/README.md
+/:
+  en: c37ae82c359dfbc0
+  zh: 56d5221906af010b
+/deepseek-ai-dsh-alfredgo-weather-bundle:
+  en: 6c3f9df57cc3f4a8
+  zh: f194fbf5409f1276
+/deepseek-ai-dsh-alfredgo-weather-bundle/summary:
+  en: 782c1f8c35d63b8f
+  zh: f2127b6084abd14b
+/deepseek-ai-dsh-alfredgo-weather-bundle/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: d1dd8acce9a0d653
+/deepseek-ai-dsh-alfredgo-weather-bundle/use-this-package:
+  en: 09a822970507585e
+  zh: 5f1d537ef346fd57
+/deepseek-ai-dsh-alfredgo-weather-bundle/understand-the-implementation:
+  en: 92c2cb13283871f3
+  zh: 3129a16c3763e67e
+/deepseek-ai-dsh-alfredgo-weather-bundle/further-exploration:
+  en: 793899d85d10651b
+  zh: 13f42aaca090740d
+/deepseek-ai-dsh-alfredgo-weather-bundle/model-experience:
+  en: 15e2c3cb0a219bb5
+  zh: 482491763d144113
+/deepseek-ai-dsh-alfredgo-weather-bundle/model-experience/kv-cache-effect:
+  en: 3ed52dfcb6de07ab
+  zh: 73047b53af358ba6
+/deepseek-ai-dsh-alfredgo-weather-bundle/known-limitations-and-deferred-work:
+  en: 7010f0fdde0644da
+  zh: 4e88064ed0162003
+/deepseek-ai-dsh-alfredgo-weather-bundle/known-limitations-and-deferred-work/dev-note:
+  en: 279d01435256cd2a
+  zh: a4a4e16659fe3449

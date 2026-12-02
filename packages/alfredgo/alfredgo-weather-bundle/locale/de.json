@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Wetter",
+    "description": "Zeigt das aktuelle Wetter auf einer eigenen Seite und aktualisiert es alle paar Minuten; Agenten lesen es mit @weather und können den Ort ändern."
+  }
+}

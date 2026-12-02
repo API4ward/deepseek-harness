@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Tiempo",
+    "description": "Muestra el tiempo actual en su propia página y lo actualiza cada pocos minutos; los agentes lo leen con @weather y pueden cambiar la ubicación."
+  }
+}

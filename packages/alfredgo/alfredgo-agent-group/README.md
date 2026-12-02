@@ -25,19 +25,7 @@ This Host service keeps agent groups. A group holds long-lived members, each bac
 <a id="use-this-package"></a>
 ## Use this package
 
-Load the three group packages in a profile with an overlay:
-
-```yaml
-- insert:
-    - id: alfredgo-agent-group
-      name: '@deepseek-ai/dsh-alfredgo-agent-group'
-    - id: alfredgo-tool-agent-group
-      name: '@deepseek-ai/dsh-alfredgo-tool-agent-group'
-    - id: alfredgo-client-agent-group
-      name: '@deepseek-ai/dsh-alfredgo-client-agent-group'
-```
-
-The repository keeps these rows in [`alfredgo/overlays/agent-group.overlay.yml`](../../../alfredgo/overlays/agent-group.overlay.yml); `pnpm dsh web --patch alfredgo/overlays/agent-group.overlay.yml` starts the Web client with groups.
+In Web or Desktop, open **Plugins** and switch on **Agent groups**. The switch selects the [agent groups bundle](../alfredgo-agent-group-bundle/README.md), which loads this service, the group tools, and the group page.
 
 ### Configuration
 

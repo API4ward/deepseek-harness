@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Météo",
+    "description": "Affiche la météo actuelle sur sa propre page et la rafraîchit toutes les quelques minutes ; les agents la lisent avec @weather et peuvent changer le lieu."
+  }
+}

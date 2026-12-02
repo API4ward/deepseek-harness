@@ -25,7 +25,7 @@ kind: "package-reference"
 <a id="use-this-package"></a>
 ## 使用这个包
 
-用 [`alfredgo/overlays/weather.overlay.yml`](../../../alfredgo/overlays/weather.overlay.yml) 把天气服务和页面加入 profile：`pnpm dsh web --patch alfredgo/overlays/weather.overlay.yml`。服务需要 `storageDomain`；有 `tools` 时注册它的工具。
+在 Web 或桌面端打开**插件**，打开**天气**；[天气 bundle](../alfredgo-weather-bundle/README.zh.md) 加载本服务和它的页面。服务需要 `storageDomain`；有 `tools` 时注册它的工具。
 
 ### 配置
 

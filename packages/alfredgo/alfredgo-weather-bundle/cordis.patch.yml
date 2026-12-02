@@ -1,0 +1,7 @@
+# AlfredGo weather app (AG-4): the Host service with its model tools, and the Client page.
+# Enable or disable it in Plugins; the rows load only while the profile selects this bundle.
+- insert:
+    - id: alfredgo-weather
+      name: '@deepseek-ai/dsh-alfredgo-weather'
+    - id: alfredgo-client-weather
+      name: '@deepseek-ai/dsh-alfredgo-client-weather'

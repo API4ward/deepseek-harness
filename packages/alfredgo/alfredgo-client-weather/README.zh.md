@@ -25,7 +25,7 @@ kind: "package-reference"
 <a id="use-this-package"></a>
 ## 使用这个包
 
-通过 [`alfredgo/overlays/weather.overlay.yml`](../../../alfredgo/overlays/weather.overlay.yml) 与天气服务一起加载。之后侧边栏导航里会出现**天气**。
+在**插件**中打开**天气**；[天气 bundle](../alfredgo-weather-bundle/README.zh.md) 把这个页面和天气服务一起加载。之后侧边栏导航里会出现**天气**。
 
 ### 读数
 

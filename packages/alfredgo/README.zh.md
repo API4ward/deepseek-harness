@@ -32,6 +32,8 @@ kind: "package-group"
 | [`alfredgo-client-agent-group/`](alfredgo-client-agent-group/README.zh.md) | **组群**页面：组群、成员、隶属关系图编辑器和分派动态列表 | 注册到客户端 `main`、`sidebar.panellist` 和 `sidebar.session.row.leading` 插槽 |
 | [`alfredgo-weather/`](alfredgo-weather/README.zh.md) | 天气 app：保存最新天气读数，每隔几分钟以及按需读取，并通过 `weather_read`、`weather_set_params` 和 `@weather` 提及提供给 agent | 提供 `ctx.weather` 和 Remote 命名空间 `weather`；注册到 `ctx.tools` |
 | [`alfredgo-client-weather/`](alfredgo-client-weather/README.zh.md) | **天气**页面：最新读数、刷新时间和查询设置 | 注册到客户端 `main` 和 `sidebar.panellist` 插槽 |
+| [`alfredgo-agent-group-bundle/`](alfredgo-agent-group-bundle/README.zh.md) | 在**插件**中开关组群 | 可选 bundle，选中三个组群包 |
+| [`alfredgo-weather-bundle/`](alfredgo-weather-bundle/README.zh.md) | 在**插件**中开关天气 app | 可选 bundle，选中两个天气包 |
 
 -----
 

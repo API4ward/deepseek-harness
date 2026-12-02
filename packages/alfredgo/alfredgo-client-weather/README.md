@@ -25,7 +25,7 @@ This browser plugin adds the **Weather** page to the DHS client. It shows the la
 <a id="use-this-package"></a>
 ## Use this package
 
-Load it with the weather service through [`alfredgo/overlays/weather.overlay.yml`](../../../alfredgo/overlays/weather.overlay.yml). **Weather** then appears in the sidebar navigation.
+Switch on **Weather** in **Plugins**; the [weather bundle](../alfredgo-weather-bundle/README.md) loads this page with the weather service. **Weather** then appears in the sidebar navigation.
 
 ### The reading
 

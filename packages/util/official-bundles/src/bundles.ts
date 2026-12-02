@@ -76,6 +76,9 @@ export const OPTIONAL_BUNDLES: readonly string[] = [
   '@deepseek-ai/dsh-experimental-forge-bundle',
   '@deepseek-ai/dsh-deepseek-chat-import',
   '@deepseek-ai/dsh-client-ui-connectors',
+  // ALFREDGO: AG-3/AG-4 bundles that switch agent groups and the weather app on in Plugins, see alfredgo/PATCHES.md.
+  '@deepseek-ai/dsh-alfredgo-agent-group-bundle',
+  '@deepseek-ai/dsh-alfredgo-weather-bundle',
 ]
 
 /** Public DSH release members available through the ordinary on-demand bundle installer. */

@@ -25,19 +25,7 @@ kind: "package-reference"
 <a id="use-this-package"></a>
 ## 使用这个包
 
-用 overlay 在 profile 中加载组群的三个包：
-
-```yaml
-- insert:
-    - id: alfredgo-agent-group
-      name: '@deepseek-ai/dsh-alfredgo-agent-group'
-    - id: alfredgo-tool-agent-group
-      name: '@deepseek-ai/dsh-alfredgo-tool-agent-group'
-    - id: alfredgo-client-agent-group
-      name: '@deepseek-ai/dsh-alfredgo-client-agent-group'
-```
-
-仓库把这几行放在 [`alfredgo/overlays/agent-group.overlay.yml`](../../../alfredgo/overlays/agent-group.overlay.yml)；`pnpm dsh web --patch alfredgo/overlays/agent-group.overlay.yml` 启动带组群的 Web 客户端。
+在 Web 或桌面端打开**插件**，打开**组群**的开关。这个开关选中[组群 bundle](../alfredgo-agent-group-bundle/README.zh.md)，它加载本服务、组群工具和组群页面。
 
 ### 配置
 

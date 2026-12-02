@@ -32,6 +32,8 @@ This group holds plugins that belong to AlfredGo, the special edition of DeepSee
 | [`alfredgo-client-agent-group/`](alfredgo-client-agent-group/README.md) | The **Groups** page: groups, members, the graph editor of reporting lines, and the assignment activity list | registers on the client `main`, `sidebar.panellist`, and `sidebar.session.row.leading` slots |
 | [`alfredgo-weather/`](alfredgo-weather/README.md) | The weather app: keeps the latest weather reading, fetches it every few minutes and on request, and offers it to agents through `weather_read`, `weather_set_params`, and the `@weather` mention | provides `ctx.weather` and the Remote namespace `weather`; registers on `ctx.tools` |
 | [`alfredgo-client-weather/`](alfredgo-client-weather/README.md) | The **Weather** page: the latest reading, its schedule, and the query settings | registers on the client `main` and `sidebar.panellist` slots |
+| [`alfredgo-agent-group-bundle/`](alfredgo-agent-group-bundle/README.md) | Switches agent groups on and off in **Plugins** | an optional bundle that selects the three group packages |
+| [`alfredgo-weather-bundle/`](alfredgo-weather-bundle/README.md) | Switches the weather app on and off in **Plugins** | an optional bundle that selects the two weather packages |
 
 -----
 

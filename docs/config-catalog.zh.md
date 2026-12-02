@@ -6445,6 +6445,8 @@ export interface Config {
 | `package` | `inject` | `source` |
 | --- | --- | --- |
 | `@deepseek-ai/dsh-agent-loop-testkit` | — | [`packages/test-support/agent-loop-testkit/src/index.ts`](../packages/test-support/agent-loop-testkit/src/index.ts) |
+| `@deepseek-ai/dsh-alfredgo-agent-group-bundle` | — | [`packages/alfredgo/alfredgo-agent-group-bundle/src/index.ts`](../packages/alfredgo/alfredgo-agent-group-bundle/src/index.ts) |
+| `@deepseek-ai/dsh-alfredgo-weather-bundle` | — | [`packages/alfredgo/alfredgo-weather-bundle/src/index.ts`](../packages/alfredgo/alfredgo-weather-bundle/src/index.ts) |
 | `@deepseek-ai/dsh-anonymous-user-id` | — | [`packages/identity/anonymous-user-id/src/index.ts`](../packages/identity/anonymous-user-id/src/index.ts) |
 | `@deepseek-ai/dsh-app-boot` | — | [`packages/boot/app-boot/src/index.ts`](../packages/boot/app-boot/src/index.ts) |
 | `@deepseek-ai/dsh-atomic-write` | — | [`packages/util/atomic-write/src/index.ts`](../packages/util/atomic-write/src/index.ts) |

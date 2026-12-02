@@ -25,7 +25,7 @@ This Host service is the weather app. It runs independently of Sessions and Agen
 <a id="use-this-package"></a>
 ## Use this package
 
-Load the weather service and its page in a profile with [`alfredgo/overlays/weather.overlay.yml`](../../../alfredgo/overlays/weather.overlay.yml): `pnpm dsh web --patch alfredgo/overlays/weather.overlay.yml`. The service needs `storageDomain`; it registers its tools while `tools` is present.
+In Web or Desktop, open **Plugins** and switch on **Weather**; the [weather bundle](../alfredgo-weather-bundle/README.md) loads this service and its page. The service needs `storageDomain`; it registers its tools while `tools` is present.
 
 ### Configuration
 
