@@ -2379,6 +2379,11 @@ export interface Config {
 export interface Config {
   /** Absolute cookie lifetime in days; default 30. */
   cookieMaxAgeDays: number
+  /**
+   * Fixed launch token, at least 32 base64url characters; absent generates a random token per process.
+   * ALFREDGO: AG-4 fixed launch token for the published test instance, see alfredgo/PATCHES.md.
+   */
+  launchToken?: string
 }
 ```
 <!-- END GENERATED config-catalog:@deepseek-ai/dsh-host-authentication-token -->
