@@ -35,6 +35,10 @@ kind: "package-reference"
 
 **立即刷新**马上读取一次；读取进行时按钮不可用。读数下面的一行写明读取时间、读取来源（定时、用户、agent 或 `@weather` 提及），以及下一次定时读取的时间。读取失败时，失败原因显示在读数上方，读数保持上一次的内容。
 
+### 提及天气
+
+在输入框输入 `@` 时菜单里有**天气**；选中后写入 `@weather `，agent 随这条消息收到当前读数。
+
 ### 设置
 
 **查询设置**编辑城市、行政区划代码、语言和五个模块。**保存并刷新**替换整组参数并用它读取一次。城市和代码都为空时按 Host 的 IP 地址定位。agent 修改设置后，表单会显示新的值。
@@ -47,7 +51,7 @@ kind: "package-reference"
 <details>
 <summary>实现细节（点击展开）</summary>
 
-[`src/client/index.ts`](src/client/index.ts) 挂载 Remote 命名空间 `weather`，把页面注册到 `main` 插槽，把导航入口注册到 `sidebar.panellist`。[`src/client/source.ts`](src/client/source.ts) 跟随服务的 `watch` 流（每次变化后发送完整快照），并把拒绝转换成本地化的提示。[`src/client/weather-view.ts`](src/client/weather-view.ts) 把任意 JSON 对象整理成头部、字段组和表格。
+[`src/client/index.ts`](src/client/index.ts) 挂载 Remote 命名空间 `weather`，把页面注册到 `main` 插槽，把导航入口注册到 `sidebar.panellist`，并在输入框的 `@` 菜单里加上 `@weather` 条目（[`src/client/mention-source.ts`](src/client/mention-source.ts)）；选中后插入纯文本，所以 Host 的提及处理不变。[`src/client/source.ts`](src/client/source.ts) 跟随服务的 `watch` 流（每次变化后发送完整快照），并把拒绝转换成本地化的提示。[`src/client/weather-view.ts`](src/client/weather-view.ts) 把任意 JSON 对象整理成头部、字段组和表格。
 
 </details>
 

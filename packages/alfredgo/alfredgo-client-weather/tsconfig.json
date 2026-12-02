@@ -21,6 +21,9 @@
       "path": "../../client/store"
     },
     {
+      "path": "../../client/ui-input-trigger"
+    },
+    {
       "path": "../../client/ui-layout"
     },
     {

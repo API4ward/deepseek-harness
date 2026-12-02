@@ -35,6 +35,10 @@ The page leads with the `temperature` and `weather` fields when the response has
 
 **Refresh now** fetches at once; it is disabled while a fetch runs. The line under the reading says when it was fetched, whether by the schedule, the user, an agent, or an `@weather` mention, and when the next scheduled fetch runs. A failed fetch shows its reason above the reading, which stays the previous one.
 
+### Mentioning the weather
+
+Typing `@` in the composer offers **Weather**; picking it writes `@weather `, and the agent then receives the current reading with that message.
+
 ### Settings
 
 **Query settings** edits the city, the division code, the language, and the five modules. **Save and refresh** replaces the whole parameter set and fetches with it. An empty city and code locate by the Host's IP address. When an agent changes the settings, the form shows the new values.
@@ -47,7 +51,7 @@ The page leads with the `temperature` and `weather` fields when the response has
 <details>
 <summary>Implementation internals — click to expand</summary>
 
-[`src/client/index.ts`](src/client/index.ts) mounts the `weather` Remote namespace and registers the page on the `main` slot and its navigation entry on `sidebar.panellist`. [`src/client/source.ts`](src/client/source.ts) follows the service's `watch` stream, which sends a complete snapshot after every change, and turns refusals into localized messages. [`src/client/weather-view.ts`](src/client/weather-view.ts) arranges any JSON object into the headline, field groups, and tables.
+[`src/client/index.ts`](src/client/index.ts) mounts the `weather` Remote namespace and registers the page on the `main` slot and its navigation entry on `sidebar.panellist`, and adds the `@weather` entry to the composer's `@` menu ([`src/client/mention-source.ts`](src/client/mention-source.ts)); picking it inserts plain text, so the Host's mention handling applies unchanged. [`src/client/source.ts`](src/client/source.ts) follows the service's `watch` stream, which sends a complete snapshot after every change, and turns refusals into localized messages. [`src/client/weather-view.ts`](src/client/weather-view.ts) arranges any JSON object into the headline, field groups, and tables.
 
 </details>
 

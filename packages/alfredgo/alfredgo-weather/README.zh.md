@@ -107,7 +107,6 @@ kind: "package-reference"
 <a id="known-limitations-and-deferred-work"></a>
 
 - 每个 Host 只有一组参数和一个读数；所有 agent 和页面共用，所以一个 agent 的修改就是其他 agent 和用户接下来看到的内容。
-- 输入框的 `@` 补全菜单不提供 `@weather`；需要用户自己输入。
 - 服务只保留最新读数，没有历史记录。
 - 工具提供给每个 agent，不能按会话单独开启。
 - 还没有录制会话快照覆盖工具和提及文字；目前由 agent loop 测试固定这些文字。

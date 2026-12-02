@@ -107,7 +107,6 @@ Append-only: the message follows the user message that mentions `@weather` and c
 <a id="known-limitations-and-deferred-work"></a>
 
 - There is one parameter set and one reading per Host; every Agent and the page share it, so one agent's change is what every other agent and the user see next.
-- The `@` completion menu of the composer does not offer `@weather`; the user types it.
 - The service keeps only the latest reading; there is no history.
 - The tools are offered to every Agent; there is no per-Session opt-in.
 - No recorded-session snapshot covers the tool and mention text yet; the agent-loop tests pin it.

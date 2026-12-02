@@ -7,6 +7,7 @@ export const NS = 'alfredgo-weather'
 /** Chinese dictionary and key source. */
 export const zh = {
   'nav': '天气',
+  'mention.description': '把当前天气读数附加给 agent',
   'intro': '每 {minutes} 分钟自动刷新一次。agent 在消息里写 @weather 就能读到这里的天气，也可以修改下面的设置。',
   'refresh': '立即刷新',
   'refreshing': '正在读取…',
@@ -47,6 +48,7 @@ export type WeatherKey = keyof typeof zh
 /** en dictionary. */
 export const en: Record<WeatherKey, string> = {
   'nav': 'Weather',
+  'mention.description': 'Attach the current weather reading for the agent',
   'intro': 'Refreshes every {minutes} minutes. An agent reads this weather when a message says @weather, and can change the settings below.',
   'refresh': 'Refresh now',
   'refreshing': 'Reading…',
@@ -84,6 +86,7 @@ export const en: Record<WeatherKey, string> = {
 /** ja dictionary. */
 export const ja: Record<WeatherKey, string> = {
   'nav': '天気',
+  'mention.description': '現在の天気をエージェントに添付',
   'intro': '{minutes} 分ごとに自動更新します。メッセージに @weather と書くとエージェントがこの天気を読み取り、下の設定も変更できます。',
   'refresh': '今すぐ更新',
   'refreshing': '読み取り中…',
@@ -121,6 +124,7 @@ export const ja: Record<WeatherKey, string> = {
 /** es dictionary. */
 export const es: Record<WeatherKey, string> = {
   'nav': 'Tiempo',
+  'mention.description': 'Adjuntar el tiempo actual para el agente',
   'intro': 'Se actualiza cada {minutes} minutos. Un agente lee este tiempo cuando un mensaje dice @weather y puede cambiar los ajustes de abajo.',
   'refresh': 'Actualizar ahora',
   'refreshing': 'Leyendo…',
@@ -158,6 +162,7 @@ export const es: Record<WeatherKey, string> = {
 /** fr dictionary. */
 export const fr: Record<WeatherKey, string> = {
   'nav': 'Météo',
+  'mention.description': "Joindre la météo actuelle pour l'agent",
   'intro': 'Actualisée toutes les {minutes} minutes. Un agent lit cette météo quand un message contient @weather et peut modifier les réglages ci-dessous.',
   'refresh': 'Actualiser',
   'refreshing': 'Lecture…',
@@ -195,6 +200,7 @@ export const fr: Record<WeatherKey, string> = {
 /** de dictionary. */
 export const de: Record<WeatherKey, string> = {
   'nav': 'Wetter',
+  'mention.description': 'Aktuelles Wetter für den Agenten anhängen',
   'intro': 'Wird alle {minutes} Minuten aktualisiert. Ein Agent liest dieses Wetter, wenn eine Nachricht @weather enthält, und kann die Einstellungen unten ändern.',
   'refresh': 'Jetzt aktualisieren',
   'refreshing': 'Wird gelesen…',
@@ -232,6 +238,7 @@ export const de: Record<WeatherKey, string> = {
 /** ru dictionary. */
 export const ru: Record<WeatherKey, string> = {
   'nav': 'Погода',
+  'mention.description': 'Приложить текущую погоду для агента',
   'intro': 'Обновляется каждые {minutes} мин. Агент читает эту погоду, когда в сообщении есть @weather, и может менять настройки ниже.',
   'refresh': 'Обновить сейчас',
   'refreshing': 'Чтение…',
@@ -269,6 +276,7 @@ export const ru: Record<WeatherKey, string> = {
 /** pt dictionary. */
 export const pt: Record<WeatherKey, string> = {
   'nav': 'Tempo',
+  'mention.description': 'Anexar o tempo atual para o agente',
   'intro': 'Atualiza a cada {minutes} minutos. Um agente lê este tempo quando uma mensagem diz @weather e pode mudar as definições abaixo.',
   'refresh': 'Atualizar agora',
   'refreshing': 'A ler…',

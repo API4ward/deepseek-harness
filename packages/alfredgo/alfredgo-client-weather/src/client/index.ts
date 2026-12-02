@@ -12,6 +12,7 @@ import type { MainPanelId } from '@deepseek-ai/dsh-client-ui-layout/client'
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
 import type {} from '@deepseek-ai/dsh-client-ui-sidebar/client'
 import { NS, zh, en, ja, es, fr, de, ru, pt } from './locales.ts'
+import { registerWeatherMention } from './mention-source.ts'
 import { WeatherSource } from './source.ts'
 import type { WeatherInjected } from './weather-actions.ts'
 import { WeatherIcon } from './WeatherIcon.tsx'
@@ -42,6 +43,7 @@ function registerUi(ctx: Context): () => Promise<void> {
   ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
     name: 'sidebar.panellist', id: PANEL_ID, order: 21, locale: NS, label: () => t('nav'),
   }, WeatherIcon))
+  ctx.inject(['inputTriggers', 'locale'], registerWeatherMention)
   return () => source.dispose()
 }
 
