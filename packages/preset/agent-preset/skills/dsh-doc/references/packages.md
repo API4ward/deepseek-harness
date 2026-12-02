@@ -24,9 +24,11 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@deepseek-ai/dsh-alfredgo-agent-group` | yes | AlfredGo agent groups: long-lived agents joined by acyclic reporting lines, with assignment and report delivery |
 | `@deepseek-ai/dsh-alfredgo-client-agent-group` | no | AlfredGo agent group page in the DHS client: groups, members, and the graph of reporting lines between them |
 | `@deepseek-ai/dsh-alfredgo-client-secret-approver` | no | AlfredGo credential approver in the DHS client: device keys, encrypted credentials, injector pairing, and approval cards for AgentSecret |
+| `@deepseek-ai/dsh-alfredgo-client-weather` | no | AlfredGo weather page in the DHS client: the latest reading, its refresh schedule, and the query settings |
 | `@deepseek-ai/dsh-alfredgo-secret-approver` | yes | AlfredGo approver forwarder: relays the browser approver calls to an AgentSecret relay |
 | `@deepseek-ai/dsh-alfredgo-secret-guard` | yes | AlfredGo AgentSecret plugin: the agent uses the user's credentials through AgentSecret approvals while the model sees only references |
 | `@deepseek-ai/dsh-alfredgo-tool-agent-group` | no | AlfredGo agent group tools: members read their reporting lines, assign work to subordinates, and report to superiors |
+| `@deepseek-ai/dsh-alfredgo-weather` | yes | AlfredGo weather app: scheduled and on-demand readings of a weather service that the user and agents share |
 
 ## api
 

@@ -54,6 +54,8 @@ const SENTENCE_MODEL_EXPERIENCE: Readonly<Record<string, SentenceContract>> = {
   'packages/alfredgo/alfredgo-secret-approver': { kind: 'none', reason: 'The Host forwarder serves the browser approver and adds no model input.' },
   // ALFREDGO: AG-3 agent groups, see alfredgo/PATCHES.md.
   'packages/alfredgo/alfredgo-client-agent-group': { kind: 'indirect', reason: 'The page calls the group service; that service owns the join and leave notices and every delivered message.' },
+  // ALFREDGO: AG-4 weather app, see alfredgo/PATCHES.md.
+  'packages/alfredgo/alfredgo-client-weather': { kind: 'indirect', reason: 'The page calls the weather service; that service owns the tools and the @weather context.' },
   'packages/experimental/im-bundle': { kind: 'indirect', reason: 'The application bundle delegates message context and tools to the IM packages.' },
   'packages/experimental/llm-mock': { kind: 'none', reason: 'The mock route answers every call with fixed text and sends no model request.' },
   'packages/shared-texture/shared-texture': { kind: 'none', reason: 'Shared-texture service definitions and renderer bridge types add no model input.' },

@@ -690,6 +690,7 @@
     { "path": "./packages/alfredgo/alfredgo-secret-approver" },
     { "path": "./packages/alfredgo/alfredgo-agent-group" },
     { "path": "./packages/alfredgo/alfredgo-tool-agent-group" },
+    { "path": "./packages/alfredgo/alfredgo-weather" },
     { "path": "./packages/connector/tencent-docs" },
     { "path": "./packages/host/directory-picker" },
     { "path": "./packages/host/directory-picker-auto" },

@@ -1,0 +1,28 @@
+# Bilingual-pair consistency record for 2026-12-02-alfredgo-weather-message-source.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/persistence-changes/2026-12-02-alfredgo-weather-message-source.md
+/:
+  en: 3d5a424ae7d7e46b
+  zh: c22a8e4a62d8cc1a
+/2026-12-02-alfredgo-weather-message-source:
+  en: c4ccdb4ca1e01e7b
+  zh: 019092fa8d2ac439
+/2026-12-02-alfredgo-weather-message-source/summary:
+  en: 85cf3cc578d2131c
+  zh: ba3e33a9f16154a6
+/2026-12-02-alfredgo-weather-message-source/table-of-contents:
+  en: 6cf314a069ceb451
+  zh: 9adff678e9ecab3b
+/2026-12-02-alfredgo-weather-message-source/declaration:
+  en: 6907136f28e48c90
+  zh: 02f8298485f3d8e7
+/2026-12-02-alfredgo-weather-message-source/compatibility:
+  en: 3319ba373e5acbe8
+  zh: 037f979212d689bf
+/2026-12-02-alfredgo-weather-message-source/verification:
+  en: 5b34f79a0562f34c
+  zh: 94b92e8e0f66251f
+/2026-12-02-alfredgo-weather-message-source/dev-note:
+  en: b75c8458928b72b9
+  zh: 003ba4e17b4b5269

@@ -73,6 +73,7 @@
     { "path": "./packages/experimental/client-ui-voice-input" },
     { "path": "./packages/alfredgo/alfredgo-client-agent-group" },
     { "path": "./packages/alfredgo/alfredgo-client-secret-approver" },
+    { "path": "./packages/alfredgo/alfredgo-client-weather" },
     { "path": "./packages/experimental/client-ui-read-aloud" },
     { "path": "./packages/experimental/client-ui-claude-code-mods" },
 

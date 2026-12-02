@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Page météo",
+    "description": "Affiche la dernière météo, l’actualise à la demande et modifie le lieu et les options."
+  }
+}

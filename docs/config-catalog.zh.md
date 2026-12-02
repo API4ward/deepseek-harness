@@ -294,6 +294,29 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@deepseek-ai/dsh-alfredgo-secret-guard -->
 
+<!-- BEGIN GENERATED config-catalog:@deepseek-ai/dsh-alfredgo-weather -->
+<a id="deepseek-aidsh-alfredgo-weather"></a>
+
+## `@deepseek-ai/dsh-alfredgo-weather`
+
+- `inject`: `storageDomain`
+- `source`: [`packages/alfredgo/alfredgo-weather/src/index.ts:52`](../packages/alfredgo/alfredgo-weather/src/index.ts)
+
+```ts config-catalog
+/** Plugin configuration. */
+export interface Config {
+  /** Weather service URL without a query. */
+  endpoint: string
+  /** Time between scheduled fetches, in milliseconds. */
+  refreshIntervalMs: number
+  /** Longest wait for one response, in milliseconds. */
+  requestTimeoutMs: number
+  /** Most UTF-8 bytes of weather JSON one `@weather` mention adds to the model context. */
+  mentionMaxBytes: number
+}
+```
+<!-- END GENERATED config-catalog:@deepseek-ai/dsh-alfredgo-weather -->
+
 <!-- BEGIN GENERATED config-catalog:@deepseek-ai/dsh-api-gateway -->
 <a id="deepseek-aidsh-api-gateway"></a>
 
@@ -6255,6 +6278,7 @@ export interface Config {
 | `@deepseek-ai/dsh-agent` | `sessionProjections` | [`packages/core/agent/src/index.ts`](../packages/core/agent/src/index.ts) |
 | `@deepseek-ai/dsh-alfredgo-client-agent-group` | — | [`packages/alfredgo/alfredgo-client-agent-group/src/index.ts`](../packages/alfredgo/alfredgo-client-agent-group/src/index.ts) |
 | `@deepseek-ai/dsh-alfredgo-client-secret-approver` | — | [`packages/alfredgo/alfredgo-client-secret-approver/src/index.ts`](../packages/alfredgo/alfredgo-client-secret-approver/src/index.ts) |
+| `@deepseek-ai/dsh-alfredgo-client-weather` | — | [`packages/alfredgo/alfredgo-client-weather/src/index.ts`](../packages/alfredgo/alfredgo-client-weather/src/index.ts) |
 | `@deepseek-ai/dsh-alfredgo-tool-agent-group` | `agentGroups` · `tools` · `systemPrompt` · `agents` | [`packages/alfredgo/alfredgo-tool-agent-group/src/index.ts`](../packages/alfredgo/alfredgo-tool-agent-group/src/index.ts) |
 | `@deepseek-ai/dsh-api-remote-access` | — | [`packages/api/remote-access/src/index.ts`](../packages/api/remote-access/src/index.ts) |
 | `@deepseek-ai/dsh-api-remotes` | `typertGateway` | [`packages/api/remotes/src/index.ts`](../packages/api/remotes/src/index.ts) |

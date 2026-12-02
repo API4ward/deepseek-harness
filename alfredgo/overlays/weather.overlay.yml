@@ -1,0 +1,8 @@
+# Loader overlay that adds the AlfredGo weather app to a profile:
+#   pnpm dsh web --patch alfredgo/overlays/weather.overlay.yml
+# The two rows are the Host service with its model tools, and the Client page.
+- insert:
+    - id: alfredgo-weather
+      name: '@deepseek-ai/dsh-alfredgo-weather'
+    - id: alfredgo-client-weather
+      name: '@deepseek-ai/dsh-alfredgo-client-weather'

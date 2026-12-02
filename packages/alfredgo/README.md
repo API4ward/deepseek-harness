@@ -30,6 +30,8 @@ This group holds plugins that belong to AlfredGo, the special edition of DeepSee
 | [`alfredgo-agent-group/`](alfredgo-agent-group/README.md) | Keeps agent groups: long-lived members, an acyclic graph of reporting lines between them, and delivery of assignments and reports between member Sessions | provides `ctx.agentGroups` and the Remote namespace `agentGroups` |
 | [`alfredgo-tool-agent-group/`](alfredgo-tool-agent-group/README.md) | Gives a group member's model the tools `group_members`, `group_assign`, and `group_report`, plus guidance about the group | registers on `ctx.tools` and `ctx.systemPrompt` |
 | [`alfredgo-client-agent-group/`](alfredgo-client-agent-group/README.md) | The **Groups** page: groups, members, the graph editor of reporting lines, and the assignment activity list | registers on the client `main`, `sidebar.panellist`, and `sidebar.session.row.leading` slots |
+| [`alfredgo-weather/`](alfredgo-weather/README.md) | The weather app: keeps the latest weather reading, fetches it every few minutes and on request, and offers it to agents through `weather_read`, `weather_set_params`, and the `@weather` mention | provides `ctx.weather` and the Remote namespace `weather`; registers on `ctx.tools` |
+| [`alfredgo-client-weather/`](alfredgo-client-weather/README.md) | The **Weather** page: the latest reading, its schedule, and the query settings | registers on the client `main` and `sidebar.panellist` slots |
 
 -----
 

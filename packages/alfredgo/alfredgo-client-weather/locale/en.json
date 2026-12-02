@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Weather page",
+    "description": "Shows the latest weather reading, refreshes it on request, and edits the location and options."
+  }
+}

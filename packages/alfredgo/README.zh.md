@@ -30,6 +30,8 @@ kind: "package-group"
 | [`alfredgo-agent-group/`](alfredgo-agent-group/README.zh.md) | 保存组群：长期存在的成员、成员之间无环的隶属关系图，以及成员会话之间分派和汇报的投递 | 提供 `ctx.agentGroups` 和 Remote 命名空间 `agentGroups` |
 | [`alfredgo-tool-agent-group/`](alfredgo-tool-agent-group/README.zh.md) | 给组群成员的模型提供 `group_members`、`group_assign`、`group_report` 三个工具和一段组群说明 | 注册到 `ctx.tools` 和 `ctx.systemPrompt` |
 | [`alfredgo-client-agent-group/`](alfredgo-client-agent-group/README.zh.md) | **组群**页面：组群、成员、隶属关系图编辑器和分派动态列表 | 注册到客户端 `main`、`sidebar.panellist` 和 `sidebar.session.row.leading` 插槽 |
+| [`alfredgo-weather/`](alfredgo-weather/README.zh.md) | 天气 app：保存最新天气读数，每隔几分钟以及按需读取，并通过 `weather_read`、`weather_set_params` 和 `@weather` 提及提供给 agent | 提供 `ctx.weather` 和 Remote 命名空间 `weather`；注册到 `ctx.tools` |
+| [`alfredgo-client-weather/`](alfredgo-client-weather/README.zh.md) | **天气**页面：最新读数、刷新时间和查询设置 | 注册到客户端 `main` 和 `sidebar.panellist` 插槽 |
 
 -----
 
